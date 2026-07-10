@@ -329,13 +329,10 @@
       }
     });
 
-    // Fade in on load — cu plasă de siguranță ca pagina să nu rămână albă
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.4s ease';
-    const showBody = () => { document.body.style.opacity = '1'; };
-    window.addEventListener('load', showBody);
-    // Fallback: dacă 'load' întârzie sau nu se declanșează, afișăm oricum
-    setTimeout(showBody, 1200);
+    // Fade-in la încărcare ELIMINAT (2026-07-10): scriptul rula după prima
+    // randare, deci pagina apărea → era ascunsă → reapărea = flicker vizibil,
+    // mai ales pe pagini cu multe imagini (window.load întârzia re-afișarea).
+    // Păstrăm doar fade-out-ul la click, care nu produce flicker.
   }
 
 })();
