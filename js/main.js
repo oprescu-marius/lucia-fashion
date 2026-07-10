@@ -187,6 +187,16 @@
 
     lmBtn.addEventListener('click', () => { limit += BATCH; applyGrid(true); });
 
+    /* Deschidere din exterior (deep-link ?produs=rN): arată cardul în grilă */
+    window.luciaRevealCard = function (card) {
+      const idx = cards.indexOf(card);
+      if (idx === -1) return;
+      curFilter = 'all';
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      if (idx >= limit) limit = idx + 1;
+      applyGrid(false);
+    };
+
     applyGrid(false);
   }
 

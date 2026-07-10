@@ -274,7 +274,10 @@
       from { transform: scale(1); }
       to   { transform: scale(1.06); }
     }
-    .hero-atelier-right::after { z-index: 2; }
+    .hero-atelier-right::after { z-index: 2; pointer-events: none; }
+    .hero-atelier-right .hero-slide { pointer-events: none; }
+    .hero-atelier-right .hero-slide.active[data-produs] { pointer-events: auto; cursor: pointer; }
+    .featured-item[data-produs] { cursor: pointer; }
     @media (prefers-reduced-motion: reduce) {
       .hero-atelier-right .hero-slide { transition: none; animation: none; }
       .hero-atelier-right .hero-slide.active { animation: none; }
@@ -728,9 +731,9 @@
     <!-- Dreapta: poza atelierului TV -->
     <div class="hero-atelier-right">
       <img src="assets/hero_elena.webp" alt="D-na Elena la atelierul de creație vestimentară pentru copii — apariție TV" loading="eager" fetchpriority="high" decoding="async" class="hero-slide active">
-      <img src="assets/rochii/r118_3.webp" alt="Rochie de seară „Albastru Regal" — creație Lucia Fashion" loading="lazy" decoding="async" class="hero-slide">
-      <img src="assets/rochii/r120_3.webp" alt="Rochie „Ivory Auriu" — creație Lucia Fashion" loading="lazy" decoding="async" class="hero-slide">
-      <img src="assets/rochii/r119_2.webp" alt="Rochie „Roșu Rebel" — creație Lucia Fashion" loading="lazy" decoding="async" class="hero-slide">
+      <img src="assets/rochii/r118_3.webp" alt="Rochie de seară „Albastru Regal" — creație Lucia Fashion" loading="lazy" decoding="async" class="hero-slide" data-produs="r118">
+      <img src="assets/rochii/r120_3.webp" alt="Rochie „Ivory Auriu" — creație Lucia Fashion" loading="lazy" decoding="async" class="hero-slide" data-produs="r120">
+      <img src="assets/rochii/r119_2.webp" alt="Rochie „Roșu Rebel" — creație Lucia Fashion" loading="lazy" decoding="async" class="hero-slide" data-produs="r119">
     </div>
 
   </section>
@@ -767,7 +770,7 @@
     <div class="featured-grid" data-stagger>
 
       <!-- Albastru — coloana stânga întreagă, centrat să se vadă și picioarele -->
-      <div class="featured-item">
+      <div class="featured-item" data-produs="r118">
         <img src="assets/rochii/r118_3.webp" alt="Rochie albastră Lucia Fashion" loading="lazy"
              style="object-position: center 30%;">
         <div class="featured-item-overlay">
@@ -776,7 +779,7 @@
       </div>
 
       <!-- Ivory — sus dreapta, focusat pe față+rochie -->
-      <div class="featured-item">
+      <div class="featured-item" data-produs="r120">
         <img src="assets/rochii/r120_3.webp" alt="Rochie ivory Lucia Fashion" loading="lazy"
              style="object-position: center 12%;">
         <div class="featured-item-overlay">
@@ -785,7 +788,7 @@
       </div>
 
       <!-- Roșu — sus col 3 -->
-      <div class="featured-item">
+      <div class="featured-item" data-produs="r119">
         <img src="assets/rochii/r119_2.webp" alt="Rochie roșie Lucia Fashion" loading="lazy"
              style="object-position: center 8%;">
         <div class="featured-item-overlay">
@@ -834,16 +837,16 @@
     </div>
     <div class="recent-track-wrap">
       <div class="recent-track">
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/r142_01.webp" alt="Rochie „Trandafiri Albi pe Negru" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/thumbs/r141_01.webp" alt="Rochie „Paisley Verde-Turcoaz" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/thumbs/r140_01.webp" alt="Rochie „Dantelă cu Flori de Cireș" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/r139_01.webp" alt="Rochie „Caleidoscop Fucsia" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/r138_01.webp" alt="Rochie „Oliv Elegant cu Dantelă" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/r137_01.webp" alt="Rochie „Ivoriu cu Talie de Dantelă" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/thumbs/r136_01.webp" alt="Rochie „Lila Sclipitor" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/thumbs/r135_01.webp" alt="Rochie „Bijuterii pe Tul Negru" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/r134_01.webp" alt="Rochie „Roz Auriu cu Fundă" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
-        <a href="pages/colectii.html" class="recent-item"><img src="assets/rochii/r133_01.webp" alt="Rochie „Ivoriu cu Plasă Neagră" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r142" class="recent-item"><img src="assets/rochii/r142_01.webp" alt="Rochie „Trandafiri Albi pe Negru" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r141" class="recent-item"><img src="assets/rochii/thumbs/r141_01.webp" alt="Rochie „Paisley Verde-Turcoaz" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r140" class="recent-item"><img src="assets/rochii/thumbs/r140_01.webp" alt="Rochie „Dantelă cu Flori de Cireș" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r139" class="recent-item"><img src="assets/rochii/r139_01.webp" alt="Rochie „Caleidoscop Fucsia" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r138" class="recent-item"><img src="assets/rochii/r138_01.webp" alt="Rochie „Oliv Elegant cu Dantelă" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r137" class="recent-item"><img src="assets/rochii/r137_01.webp" alt="Rochie „Ivoriu cu Talie de Dantelă" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r136" class="recent-item"><img src="assets/rochii/thumbs/r136_01.webp" alt="Rochie „Lila Sclipitor" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r135" class="recent-item"><img src="assets/rochii/thumbs/r135_01.webp" alt="Rochie „Bijuterii pe Tul Negru" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r134" class="recent-item"><img src="assets/rochii/r134_01.webp" alt="Rochie „Roz Auriu cu Fundă" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
+        <a href="pages/colectii.html?produs=r133" class="recent-item"><img src="assets/rochii/r133_01.webp" alt="Rochie „Ivoriu cu Plasă Neagră" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
         <a href="pages/colectii.html" class="recent-item" aria-hidden="true" tabindex="-1"><img src="assets/rochii/r142_01.webp" alt="Rochie „Trandafiri Albi pe Negru" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
         <a href="pages/colectii.html" class="recent-item" aria-hidden="true" tabindex="-1"><img src="assets/rochii/thumbs/r141_01.webp" alt="Rochie „Paisley Verde-Turcoaz" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
         <a href="pages/colectii.html" class="recent-item" aria-hidden="true" tabindex="-1"><img src="assets/rochii/thumbs/r140_01.webp" alt="Rochie „Dantelă cu Flori de Cireș" — creație recentă Lucia Fashion" loading="lazy" decoding="async"></a>
@@ -1080,6 +1083,13 @@
         slides[i].classList.add('active');
       }, 6500);
     })();
+
+    // Click pe o rochie (hero, galerie, bandă) → deschide rochia în Colecții
+    document.querySelectorAll('[data-produs]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        window.location.href = 'pages/colectii.html?produs=' + el.dataset.produs;
+      });
+    });
   </script>
 </body>
 </html>

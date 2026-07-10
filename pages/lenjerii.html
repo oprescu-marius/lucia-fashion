@@ -384,6 +384,7 @@
       max-width: 88vw;
       max-height: 88vh;
       object-fit: contain;
+      transition: opacity 0.3s ease;
       animation: lbIn 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
     }
     @keyframes lbIn {
@@ -609,7 +610,7 @@
     <p class="section-note">Fiecare set este disponibil în varianta standard sau personalizat conform dorințelor dumneavoastră.</p>
   </div>
 
-  <div class="lenjerii-grid">
+  <div class="lenjerii-grid" data-stagger>
 
     <!-- Card 1 — Featured -->
     <div class="lenjerie-card featured">
@@ -825,9 +826,30 @@
     }
     function navigate(dir) {
       current = (current + dir + images.length) % images.length;
-      document.getElementById('lightboxImg').src = images[current];
+      const img = document.getElementById('lightboxImg');
+      const next = new Image();
+      const src = images[current];
+      img.style.opacity = '0';
+      next.onload = function () {
+        img.src = src;
+        img.style.opacity = '1';
+      };
+      next.src = src;
       document.getElementById('lightboxCounter').textContent = (current + 1) + ' / ' + images.length;
+      const pre = new Image();
+      pre.src = images[(current + 1) % images.length];
     }
+
+    // Swipe pe mobil
+    (function () {
+      const lbEl = document.getElementById('lightbox');
+      let startX = 0;
+      lbEl.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      lbEl.addEventListener('touchend', function (e) {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+      });
+    })();
     document.addEventListener('keydown', function(e) {
       if (!document.getElementById('lightbox').classList.contains('active')) return;
       if (e.key === 'ArrowRight') navigate(1);

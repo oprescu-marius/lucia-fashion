@@ -2632,6 +2632,22 @@
       document.body.style.overflow = '';
     }
 
+    // ── DEEP-LINK: colectii.html?produs=r118 → deschide rochia direct ──
+    (function () {
+      const want = new URLSearchParams(window.location.search).get('produs');
+      if (!want) return;
+      const target = Array.from(cards).find(function (card) {
+        try {
+          const first = JSON.parse(card.dataset.photos)[0];
+          return first === want + '.webp' || first.indexOf(want + '_') === 0;
+        } catch (e) { return false; }
+      });
+      if (!target) return;
+      if (typeof window.luciaRevealCard === 'function') window.luciaRevealCard(target);
+      target.scrollIntoView({ block: 'center' });
+      setTimeout(function () { openLightbox(target); }, 350);
+    })();
+
   </script>
 </body>
 </html>

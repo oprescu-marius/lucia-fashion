@@ -254,7 +254,7 @@
     .lightbox-overlay a { cursor: pointer !important; }
 
     .lb-inner {
-      background: var(--cream);
+      background: #120b20;
       border-radius: 4px;
       max-width: 960px;
       width: calc(100% - 2rem);
@@ -375,20 +375,21 @@
       flex-direction: column;
       gap: 1rem;
       overflow-y: auto;
-      background: var(--cream);
+      background: #120b20;
+      border-left: 1px solid rgba(201,168,108,0.12);
     }
     .lb-cat {
       font-size: 0.62rem;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--violet);
+      color: var(--gold);
     }
     .lb-name {
       font-family: var(--font-serif);
       font-size: 1.9rem;
       font-weight: 400;
-      color: var(--plum);
+      color: var(--cream);
       line-height: 1.2;
       font-style: italic;
     }
@@ -397,20 +398,20 @@
       font-family: var(--font-sans);
       font-size: 0.68rem;
       letter-spacing: 0.1em;
-      color: var(--violet);
-      opacity: 0.7;
+      color: var(--lavender);
+      opacity: 0.85;
     }
     .lb-desc {
       font-size: 0.88rem;
       line-height: 1.85;
-      color: #3a3a3a;
+      color: rgba(248,245,242,0.72);
       font-family: var(--font-sans);
       font-weight: 300;
     }
     .lb-cta {
       margin-top: auto;
       padding-top: 1rem;
-      border-top: 1px solid rgba(61,26,92,0.1);
+      border-top: 1px solid rgba(248,245,242,0.12);
     }
     .lb-cta a {
       display: inline-block;
@@ -427,15 +428,17 @@
       transition: background 0.2s;
     }
     .lb-cta a:hover { background: var(--violet); }
+    .lb-cta a { background: var(--gold); color: var(--plum); }
+    .lb-cta a:hover { background: var(--lavender); color: var(--plum); }
 
     /* Buton închidere — în colțul cardului */
     .lb-close {
       position: absolute;
       top: 0.8rem;
       right: 0.8rem;
-      background: var(--plum);
-      color: white;
-      border: none;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(248,245,242,0.3);
       width: 34px;
       height: 34px;
       border-radius: 50%;
