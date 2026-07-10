@@ -333,6 +333,13 @@
     // randare, deci pagina apărea → era ascunsă → reapărea = flicker vizibil,
     // mai ales pe pagini cu multe imagini (window.load întârzia re-afișarea).
     // Păstrăm doar fade-out-ul la click, care nu produce flicker.
+    // PAGESHOW: dacă utilizatorul dă Back, browserul poate restaura pagina din
+    // bfcache exact cum era la plecare — adică cu opacity 0 de la fade-out →
+    // pagină goală. 'pageshow' se declanșează și la restaurare, și la încărcare
+    // normală, deci resetăm mereu opacitatea aici.
+    window.addEventListener('pageshow', function () {
+      document.body.style.opacity = '1';
+    });
   }
 
 })();
