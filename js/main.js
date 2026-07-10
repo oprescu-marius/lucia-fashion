@@ -85,28 +85,109 @@
     }
   }
 
-  /* ── Filter Buttons (Colecții page) ─────────── */
+  /* ── Filtrare Colecții: FLIP + „Încarcă mai multe" ──
+     Cardurile alunecă în noile poziții la filtrare (FLIP);
+     se afișează în loturi de 24, restul la buton. */
+  const pGrid = document.getElementById('productsGrid');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const productCards = document.querySelectorAll('.product-card');
 
-  if (filterBtns.length) {
+  if (pGrid && productCards.length && filterBtns.length) {
+    const BATCH = 24;
+    const reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = Array.from(productCards);
+    let curFilter = 'all';
+    let limit = BATCH;
+
+    /* stiluri + buton injectate (fără modificări în HTML) */
+    const lmStyle = document.createElement('style');
+    lmStyle.textContent = [
+      '.load-more-wrap { text-align:center; padding:2.5rem 0 1rem; }',
+      '.load-more-btn { font-family:var(--font-sans); font-size:.72rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; padding:.95rem 2.4rem; background:var(--plum); color:var(--cream); border:1px solid var(--plum); cursor:pointer; transition:background .3s,border-color .3s; }',
+      '.load-more-btn:hover { background:var(--violet); border-color:var(--violet); }',
+      '.pc-flip { transition:transform .45s cubic-bezier(.22,.61,.36,1); will-change:transform; }',
+      '.pc-enter { animation:pcEnter .45s ease both; }',
+      '@keyframes pcEnter { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }',
+      '@media (prefers-reduced-motion: reduce) { .pc-flip { transition:none; } .pc-enter { animation:none; } }'
+    ].join('\n');
+    document.head.appendChild(lmStyle);
+
+    const lmWrap = document.createElement('div');
+    lmWrap.className = 'load-more-wrap';
+    const lmBtn = document.createElement('button');
+    lmBtn.type = 'button';
+    lmBtn.className = 'load-more-btn';
+    lmWrap.appendChild(lmBtn);
+    pGrid.parentNode.insertBefore(lmWrap, pGrid.nextSibling);
+
+    const matches = (c) => curFilter === 'all' || c.dataset.category === curFilter;
+
+    function applyGrid(animate) {
+      const match = cards.filter(matches);
+      const toShow = new Set(match.slice(0, limit));
+      const first = new Map();
+
+      if (animate && !reduceM) {
+        cards.forEach(c => {
+          if (c.style.display !== 'none') first.set(c, c.getBoundingClientRect());
+        });
+      }
+
+      cards.forEach(c => {
+        const show = toShow.has(c);
+        c.style.display = show ? '' : 'none';
+        if (show) c.style.opacity = '1';
+      });
+
+      if (animate && !reduceM) {
+        cards.forEach(c => {
+          if (c.style.display === 'none') return;
+          const f = first.get(c);
+          if (!f) {
+            /* card nou apărut — intrare fade-up */
+            c.classList.add('pc-enter');
+            c.addEventListener('animationend', () => c.classList.remove('pc-enter'), { once: true });
+            return;
+          }
+          const l = c.getBoundingClientRect();
+          const dx = f.left - l.left;
+          const dy = f.top - l.top;
+          if (dx || dy) {
+            c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+            requestAnimationFrame(() => {
+              c.classList.add('pc-flip');
+              c.style.transform = '';
+              c.addEventListener('transitionend', function te() {
+                c.classList.remove('pc-flip');
+                c.removeEventListener('transitionend', te);
+              });
+            });
+          }
+        });
+      }
+
+      const rest = match.length - Math.min(limit, match.length);
+      if (rest > 0) {
+        lmBtn.textContent = 'Încarcă mai multe (încă ' + rest + ')';
+        lmWrap.style.display = '';
+      } else {
+        lmWrap.style.display = 'none';
+      }
+    }
+
     filterBtns.forEach(btn => {
       btn.addEventListener('click', function () {
         filterBtns.forEach(b => b.classList.remove('active'));
         this.classList.add('active');
-
-        const filter = this.dataset.filter;
-        productCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = '';
-            setTimeout(() => card.style.opacity = '1', 10);
-          } else {
-            card.style.opacity = '0';
-            setTimeout(() => card.style.display = 'none', 300);
-          }
-        });
+        curFilter = this.dataset.filter;
+        limit = BATCH;
+        applyGrid(true);
       });
     });
+
+    lmBtn.addEventListener('click', () => { limit += BATCH; applyGrid(true); });
+
+    applyGrid(false);
   }
 
   /* ── Counter Animation (Stats) ─────────────── */
