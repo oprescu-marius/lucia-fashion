@@ -708,7 +708,8 @@ section { position: relative; }
   line-height: 2;
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-heading {
   font-family: var(--font-sans);
   font-size: 0.6rem;
   letter-spacing: 0.4em;

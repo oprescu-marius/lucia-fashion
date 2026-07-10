@@ -60,7 +60,9 @@
   <!-- Fonturi -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
 
   <link rel="stylesheet" href="../css/style.css" />
   <style>
@@ -218,6 +220,7 @@
     </div>
   </div>
 
+  <main>
   <section class="contact-section">
 
     <!-- Info -->
@@ -409,6 +412,8 @@
     </div>
   </div>
 
+  </main>
+
   <footer class="footer">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -416,7 +421,7 @@
         <p>Atelier de creație vestimentară — produse unicat, rochii elegante, rochii de mireasă, fuste, bluze și lenjerii de pat.</p>
       </div>
       <div class="footer-col">
-        <h4>Navigare</h4>
+        <h3 class="footer-heading">Navigare</h3>
         <ul>
           <li><a href="../index.html">Acasă</a></li>
           <li><a href="colectii.html">Colecții</a></li>
@@ -428,7 +433,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Colecții</h4>
+        <h3 class="footer-heading">Colecții</h3>
         <ul>
           <li><a href="colectii.html">Rochii de Mireasă</a></li>
           <li><a href="colectii.html">Rochii de Seară</a></li>
@@ -438,7 +443,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h3 class="footer-heading">Contact</h3>
         <ul>
           <li><a href="mailto:contact@luciafashion.ro">contact@luciafashion.ro</a></li>
           <li><a href="tel:+40728304151">0728 304 151</a></li>

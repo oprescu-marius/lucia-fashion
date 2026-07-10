@@ -56,7 +56,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" /></noscript>
 
   <style>
     :root {
@@ -931,6 +933,7 @@
   </div>
 
   <!-- ══ HERO — VIDEO ══ -->
+  <main>
   <section class="hero">
     <video
       class="hero-video"
@@ -1287,6 +1290,8 @@
   </section>
 
   <!-- FOOTER MINI -->
+  </main>
+
   <footer class="footer-mini">
     <span style="font-family: var(--serif); font-size: 1rem; color: rgba(248,245,242,0.4);">Lucia Fashion</span>
     <p>© <span id="yr">2025</span> Lucia Fashion Design. Toate drepturile rezervate.</p>
