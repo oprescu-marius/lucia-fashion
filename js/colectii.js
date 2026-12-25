@@ -135,7 +135,7 @@
     const date = c => {
       if (!c) return null;
       const img = c.querySelector('.product-img img');
-      return { nume: c.dataset.name, poza: img.src, incadrare: img.style.objectPosition || '50% 0', tinta: c };
+      return { nume: c.dataset.name, poza: img.currentSrc || img.src, incadrare: img.style.objectPosition || '50% 0', tinta: c };
     };
     arataVecini(date(i > 0 ? lista[i - 1] : null), date(i > -1 ? lista[i + 1] : null));
   }

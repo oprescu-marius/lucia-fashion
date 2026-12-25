@@ -145,6 +145,7 @@
       position: relative;
       z-index: 2;
     }
+    .tablouri-grid:empty { min-height: 150vh; } /* până vin tablourile, ce e dedesubt nu sare */
     @media (max-width: 1100px) { .tablouri-grid { columns: 3; } }
     @media (max-width: 700px)  { .tablouri-grid { columns: 2; } }
     @media (max-width: 420px)  { .tablouri-grid { columns: 1; } }
@@ -435,10 +436,10 @@
     // ══════════════════════════════════════════
     // DATE TABLOURI
     // ══════════════════════════════════════════
-    // Pozele sunt îndreptate pe marginea pânzei: tNN-drept.webp (mare) și thumbs/tNN-drept_640.webp (în listă)
+    // Pozele sunt îndreptate pe marginea pânzei: tNN-drept.webp (mare) și thumbs/tNN-drept_480.webp și _720.webp (în listă)
     const dimsMap = {"t01.webp": [1400, 1049], "t02.webp": [1400, 980], "t04.webp": [1400, 1389], "t05.webp": [1400, 998], "t06.webp": [1400, 1110], "t07.webp": [1400, 1052], "t08.webp": [1400, 1007], "t09.webp": [1400, 1004], "t10.webp": [1400, 1009], "t11.webp": [1121, 1400], "t12.webp": [1400, 1003], "t13.webp": [1120, 1400], "t14.webp": [1263, 1400], "t15.webp": [1400, 1376], "t17.webp": [1126, 1400], "t18.webp": [1395, 1400]};
     const pozaMare = f => '../assets/tablouri/' + f.replace('.webp', '-drept.webp');
-    const pozaMica = f => '../assets/tablouri/thumbs/' + f.replace('.webp', '-drept_640.webp');
+    const pozaMica = (f, l = 480) => '../assets/tablouri/thumbs/' + f.replace('.webp', '-drept_' + l + '.webp');
     const tablouri = [
       {
         file: 't01.webp',
@@ -578,7 +579,7 @@
       card.dataset.cat = t.cat;
       card.dataset.idx = i;
       card.innerHTML = `
-        <img src="${pozaMica(t.file)}" srcset="${pozaMica(t.file)} 640w, ${pozaMare(t.file)} ${dimsMap[t.file][0]}w" sizes="(max-width: 420px) 92vw, (max-width: 700px) 46vw, (max-width: 1100px) 31vw, 330px" alt="${t.name} — tablou Elena Tudoran" width="${dimsMap[t.file][0]}" height="${dimsMap[t.file][1]}" loading="lazy" />
+        <img src="${pozaMica(t.file, 720)}" srcset="${pozaMica(t.file)} 480w, ${pozaMica(t.file, 720)} 720w, ${pozaMare(t.file)} ${dimsMap[t.file][0]}w" sizes="(max-width: 420px) and (min-resolution: 2.1dppx) 49vw, (max-width: 420px) 92vw, (max-width: 700px) and (min-resolution: 2.1dppx) 32vw, (max-width: 700px) 46vw, (max-width: 1100px) 31vw, 330px" alt="${t.name} — tablou Elena Tudoran" width="${dimsMap[t.file][0]}" height="${dimsMap[t.file][1]}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} />
         <div class="tablou-overlay">
           <div class="tablou-overlay-cat">${t.catLabel}</div>
           <div class="tablou-overlay-title">${t.name}</div>
@@ -619,7 +620,13 @@
     function umple(t, trecere) {
       curent = t;
       const nou = trecere ? (activ === id('lbImgA') ? id('lbImgB') : id('lbImgA')) : activ;
-      nou.src = pozaMare(t.file);
+      // pe telefon apare întâi poza din listă, deja descărcată, apoi cea mare
+      if (innerWidth <= 700) {
+        const mare = new Image();
+        mare.onload = () => { if (curent === t && activ === nou) nou.src = mare.src; };
+        nou.src = pozaMica(t.file, 720);
+        mare.src = pozaMare(t.file);
+      } else nou.src = pozaMare(t.file);
       nou.alt = 'Tabloul „' + t.name + '”, pictat de Elena Tudoran';
       if (nou !== activ) {
         activ.classList.replace('lb-active', 'lb-inactive');
