@@ -5,40 +5,107 @@
 (function () {
   'use strict';
 
-  /* ── Custom Cursor ─────────────────────────── */
-  const cursor = document.querySelector('.cursor');
-  const follower = document.querySelector('.cursor-follower');
+  /* ── Cursorul: ac cu ață ─────────────────────
+     Vârful acului e punctul exact de click. Ața atârnă de ureche și vine după el.
+     Pe telefon, la contrast ridicat și în câmpurile de text rămâne cursorul obișnuit. */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(forced-colors: active)').matches) {
+    const radacina = document.documentElement;
+    const ac = document.createElement('div');
+    ac.className = 'ac';
+    ac.setAttribute('aria-hidden', 'true');
+    // desenat drept, cu vârful în 0,0, apoi înclinat cu 40 de grade
+    ac.innerHTML = '<svg viewBox="-2 -2 64 72"><defs><linearGradient id="acAur" gradientUnits="userSpaceOnUse" x1="-1.7" y1="0" x2="1.7" y2="0">'
+      + '<stop offset="0" stop-color="#B08A45"/><stop offset="0.42" stop-color="#FFF6DC"/><stop offset="1" stop-color="#B8924E"/></linearGradient></defs>'
+      + '<circle r="6.5" fill="none" stroke="#C9A86C" stroke-width="0.9"/>'
+      + '<path transform="rotate(-40)" d="M0 0 C0.5 9 1.05 22 1.15 40 C1.2 55 1.3 62 1.65 68 C1.95 73 1.75 80 0 82 C-1.75 80 -1.95 73 -1.65 68 C-1.3 62 -1.2 55 -1.15 40 C-1.05 22 -0.5 9 0 0 Z'
+      + ' M0 68.5 C-0.75 69.5 -0.8 76.5 0 78 C0.8 76.5 0.75 69.5 0 68.5 Z"'
+      + ' fill="url(#acAur)" fill-rule="evenodd" stroke="#2A1240" stroke-opacity="0.6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/></svg>';
+    const NS = 'http://www.w3.org/2000/svg';
+    const ata = document.createElementNS(NS, 'svg');
+    ata.setAttribute('class', 'ac-ata');
+    ata.setAttribute('aria-hidden', 'true');
+    const fir = document.createElementNS(NS, 'path');
+    fir.setAttribute('fill', 'none');
+    fir.setAttribute('stroke', '#A66AD0');
+    fir.setAttribute('stroke-width', '1.15');
+    fir.setAttribute('stroke-linecap', 'round');
+    ata.appendChild(fir);
+    document.body.appendChild(ac);
+    document.body.appendChild(ata); // peste ac, ca ața să treacă prin ureche
 
-  if (cursor && follower) {
-    let fx = 0, fy = 0, cx = 0, cy = 0;
+    const linistit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const UX = 47.6, UY = 56.7, N = 17, PAS = 6.6; // urechea față de vârf, numărul de noduri, distanța dintre ele
+    // ața are o undă a ei: în repaus atârnă ușor curbată, nu ca un băț
+    const G = 0.42, unda = i => 0.62 * Math.sin(i * 0.46 + 0.5), trage = i => (i < N ? unda(i) * G * (N - i) : 0);
+    const FX = Array.from({ length: N }, (_, i) => trage(i) - trage(i + 1));
+    const p = [];
+    let mx = 0, my = 0, merge = false, repaus = 0;
 
-    document.addEventListener('mousemove', (e) => {
-      cx = e.clientX; cy = e.clientY;
-      cursor.style.left = cx + 'px';
-      cursor.style.top = cy + 'px';
-    });
-
-    // Follower lags behind
-    const animateFollower = () => {
-      fx += (cx - fx) * 0.12;
-      fy += (cy - fy) * 0.12;
-      follower.style.left = fx + 'px';
-      follower.style.top = fy + 'px';
-      requestAnimationFrame(animateFollower);
+    const ureche = () => { const k = ac.classList.contains('peste') ? 1.06 : 1; return [mx + UX * k, my + UY * k]; };
+    const aseaza = () => {
+      const u = ureche();
+      let x = u[0], y = u[1];
+      p.length = 0;
+      for (let i = 0; i < N; i++) {
+        p.push({ x: x, y: y, ax: x, ay: y });
+        const l = Math.sqrt(1 + unda(i + 1) * unda(i + 1));
+        x += PAS * unda(i + 1) / l; y += PAS / l;
+      }
     };
-    animateFollower();
+    const deseneaza = () => {
+      let d = 'M' + p[0].x.toFixed(1) + ' ' + p[0].y.toFixed(1);
+      for (let i = 1; i < N - 1; i++) {
+        d += 'Q' + p[i].x.toFixed(1) + ' ' + p[i].y.toFixed(1) + ' ' + ((p[i].x + p[i + 1].x) / 2).toFixed(1) + ' ' + ((p[i].y + p[i + 1].y) / 2).toFixed(1);
+      }
+      fir.setAttribute('d', d + 'L' + p[N - 1].x.toFixed(1) + ' ' + p[N - 1].y.toFixed(1));
+    };
+    const cadru = () => {
+      const u = ureche();
+      let miscare = 0;
+      for (let i = 1; i < N; i++) {
+        const q = p[i], vx = (q.x - q.ax) * 0.9, vy = (q.y - q.ay) * 0.9;
+        q.ax = q.x; q.ay = q.y;
+        q.x += vx + FX[i];
+        q.y += vy + G;
+      }
+      p[0].x = u[0]; p[0].y = u[1];
+      for (let k = 0; k < 7; k++) {
+        for (let i = 0; i < N - 1; i++) {
+          const a = p[i], b = p[i + 1], dx = b.x - a.x, dy = b.y - a.y, l = Math.sqrt(dx * dx + dy * dy) || 0.001, c = (l - PAS) / l;
+          if (i === 0) { b.x -= dx * c; b.y -= dy * c; }
+          else { a.x += dx * c * 0.5; a.y += dy * c * 0.5; b.x -= dx * c * 0.5; b.y -= dy * c * 0.5; }
+        }
+      }
+      for (let i = 1; i < N; i++) miscare = Math.max(miscare, Math.abs(p[i].x - p[i].ax) + Math.abs(p[i].y - p[i].ay));
+      deseneaza();
+      repaus = miscare < 0.06 ? repaus + 1 : 0;
+      if (repaus < 12) requestAnimationFrame(cadru); else merge = false; // când ața s-a liniștit, nu mai consumă nimic
+    };
+    const porneste = () => {
+      repaus = 0;
+      if (linistit) { aseaza(); deseneaza(); return; }
+      if (!merge) { merge = true; requestAnimationFrame(cadru); }
+    };
 
-    // Hover effect on interactive elements
-    document.querySelectorAll('a, button, .filter-btn, .collection-card, .product-card, .value-card').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursor.classList.add('hover');
-        follower.classList.add('hover');
-      });
-      el.addEventListener('mouseleave', () => {
-        cursor.classList.remove('hover');
-        follower.classList.remove('hover');
-      });
-    });
+    const APASABIL = 'a, button, label, summary, [role="button"], .btn, .product-card, .lb-img-wrap, .lightbox-img-wrap';
+    const CAMP = 'input, textarea, select, iframe, video[controls]';
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') { radacina.classList.remove('ac-activ'); return; }
+      mx = e.clientX; my = e.clientY;
+      ac.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      if (!p.length || radacina.classList.contains('ac-ascuns') || !radacina.classList.contains('ac-activ')) aseaza();
+      radacina.classList.add('ac-activ');
+      const t = e.target.closest ? e.target : null;
+      radacina.classList.toggle('ac-ascuns', !!(t && t.closest(CAMP)));
+      ac.classList.toggle('peste', !!(t && t.closest(APASABIL)));
+      porneste();
+    }, { passive: true });
+    document.addEventListener('pointerover', (e) => { if (e.target.tagName === 'IFRAME') radacina.classList.add('ac-ascuns'); });
+    radacina.addEventListener('pointerleave', () => radacina.classList.add('ac-ascuns'));
+    document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') ac.classList.add('apasat'); });
+    document.addEventListener('pointerup', () => ac.classList.remove('apasat'));
+    document.addEventListener('pointercancel', () => ac.classList.remove('apasat'));
+    document.addEventListener('dragend', () => ac.classList.remove('apasat'));
   }
 
   /* ── Navbar Scroll ─────────────────────────── */
@@ -52,12 +119,11 @@
   }
 
   /* ── Active Nav Link ───────────────────────── */
-  const currentPage = window.location.pathname.split('/').pop();
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    const linkPage = link.getAttribute('href').split('/').pop();
-    if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
-      link.classList.add('active');
-    }
+  // Pe site adresele sunt fără .html, local sunt cu .html
+  const pagina = (p) => p.split('/').pop().replace(/\.html$/, '') || 'index';
+  const currentPage = pagina(window.location.pathname);
+  document.querySelectorAll('.nav-links a, .nav-mobile-overlay a').forEach(link => {
+    if (pagina(link.getAttribute('href')) === currentPage) link.classList.add('active');
   });
 
   /* ── Scroll Reveal ─────────────────────────── */
@@ -103,7 +169,7 @@
     const lmStyle = document.createElement('style');
     lmStyle.textContent = [
       '.load-more-wrap { text-align:center; padding:2.5rem 0 1rem; }',
-      '.load-more-btn { font-family:var(--font-sans); font-size:.72rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; padding:.95rem 2.4rem; background:var(--plum); color:var(--cream); border:1px solid var(--plum); cursor:pointer; transition:background .3s,border-color .3s; }',
+      '.load-more-btn { font-family:var(--font-sans); font-size:1rem; font-weight:600; min-height:52px; padding:.6rem 2rem; border-radius:3px; background:var(--plum); color:var(--cream); border:1px solid var(--plum); cursor:pointer; transition:background .3s,border-color .3s; }',
       '.load-more-btn:hover { background:var(--violet); border-color:var(--violet); }',
       '.pc-flip { transition:transform .45s cubic-bezier(.22,.61,.36,1); will-change:transform; }',
       '.pc-enter { animation:pcEnter .45s ease both; }',
@@ -189,13 +255,18 @@
 
     /* Deschidere din exterior (deep-link ?produs=rN): arată cardul în grilă */
     window.luciaRevealCard = function (card) {
-      const idx = cards.indexOf(card);
-      if (idx === -1) return;
-      curFilter = 'all';
-      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      if (cards.indexOf(card) === -1) return;
+      if (!matches(card)) {
+        curFilter = 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      }
+      const idx = cards.filter(matches).indexOf(card);
       if (idx >= limit) limit = idx + 1;
       applyGrid(false);
     };
+
+    /* modelele din filtrul curent, și cele încă neîncărcate în grilă */
+    window.luciaModele = () => cards.filter(matches);
 
     applyGrid(false);
   }
@@ -321,6 +392,7 @@
           // „Comandă acest tablou" din lightbox-ul tablouri.html, care adaugă
           // ?subiect=Tablou&tablou=<nume>). Cu valoarea veche se pierdeau parametrii.
           const dest = link.getAttribute('href');
+          if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // filă nouă
           e.preventDefault();
           document.body.style.opacity = '0';
           document.body.style.transition = 'opacity 0.22s ease';
@@ -355,12 +427,17 @@
   function openMenu() {
     hamburger.classList.add('open');
     overlay.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeMenu() {
+    if (!overlay.classList.contains('open')) return;
     hamburger.classList.remove('open');
     overlay.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.focus({ preventScroll: true });
     document.body.style.overflow = '';
   }
 
@@ -415,5 +492,120 @@
   };
   window.addEventListener('scroll', toggle, { passive: true });
   toggle();
+})();
+/* ── Ferestrele cu poze: butonul Înapoi, tastatura ─────────────
+   luciaFereastra.deschide(element, functiaDeInchidere, adresa, cardul)
+   luciaFereastra.schimba(cardul, adresa) → alt model în aceeași fereastră
+   La închidere, pagina rămâne la cardul văzut ultimul și îl încercuiește o clipă.
+   luciaFereastra.inchide()  → la fel ca butonul Înapoi al telefonului
+   luciaTasta(element, eticheta) → elementul se deschide și cu Enter / Spațiu */
+(function () {
+  var cur = null;
+
+  function focusabile(el) {
+    return Array.prototype.filter.call(el.querySelectorAll('a[href], button'), function (b) {
+      return b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden' && !b.classList.contains('lb-hidden');
+    });
+  }
+
+  window.addEventListener('popstate', function () {
+    if (!cur) return;
+    var c = cur;
+    cur = null;
+    c.fn();
+    document.body.style.overflow = '';
+    if (c.inapoi && c.inapoi.isConnected) {
+      c.inapoi.focus({ preventScroll: true });
+      if (c.inapoi !== document.body) arata(c.inapoi.closest('.product-card') || c.inapoi, c.schimbat);
+    }
+    // de aici încolo browserul își ține iar singur minte locul din pagină
+    setTimeout(function () { if (!cur) history.scrollRestoration = 'auto'; }, 400);
+  });
+
+  function arata(card, schimbat) {
+    var r = card.getBoundingClientRect();
+    var afara = r.bottom < 90 || r.top > innerHeight - 40, taiat = r.top < 70 || r.bottom > innerHeight;
+    if (afara || (schimbat && taiat)) card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    card.classList.remove('aici');
+    void card.offsetWidth;
+    card.classList.add('aici');
+    setTimeout(function () { card.classList.remove('aici'); }, 1800);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!cur || e.key !== 'Tab') return;
+    var f = focusabile(cur.el);
+    if (!f.length) return;
+    var prim = f[0], ultim = f[f.length - 1], aici = document.activeElement;
+    if (!cur.el.contains(aici)) { e.preventDefault(); prim.focus(); }
+    else if (e.shiftKey && aici === prim) { e.preventDefault(); ultim.focus(); }
+    else if (!e.shiftKey && aici === ultim) { e.preventDefault(); prim.focus(); }
+  });
+
+  window.luciaFereastra = {
+    deschide: function (el, fn, adresa, card) {
+      if (cur) return;
+      cur = { el: el, fn: fn, inapoi: card || document.activeElement, schimbat: false };
+      // altfel, la închidere, browserul ar sări la locul din care a fost deschis primul model
+      history.scrollRestoration = 'manual';
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true');
+      if (!(history.state && history.state.lf)) history.pushState({ lf: 1 }, '', adresa || location.href);
+      document.body.style.overflow = 'hidden';
+      var x = el.querySelector('.lb-close, .lightbox-close');
+      if (x) x.focus({ preventScroll: true });
+    },
+    // alt model în aceeași fereastră: Înapoi tot o închide, dintr-o singură apăsare
+    schimba: function (inapoi, adresa) {
+      if (!cur) return;
+      cur.inapoi = inapoi;
+      cur.schimbat = true;
+      if (adresa) history.replaceState({ lf: 1 }, '', adresa);
+    },
+    inchide: function () { if (cur) history.back(); }
+  };
+
+  window.luciaTasta = function (el, eticheta) {
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    if (eticheta) el.setAttribute('aria-label', eticheta);
+    el.addEventListener('keydown', function (e) {
+      if (e.target !== el || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      el.click();
+    });
+  };
+
+  // luciaVecini(caseta, ['Modelul dinainte', 'Modelul următor'], mergi) → arata(dinainte, urmator)
+  // fiecare vecin: { nume, poza, incadrare, tinta }; mergi(tinta) îl deschide în aceeași fereastră
+  window.luciaVecini = function (caseta, etichete, mergi) {
+    var b = ['dinainte', 'urmator'].map(function (fel, i) {
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'lb-alt lb-alt-' + fel;
+      x.innerHTML = '<img alt=""><span><span class="lb-alt-fel"></span><span class="lb-alt-nume"></span></span>';
+      x.querySelector('.lb-alt-fel').textContent = etichete[i];
+      x.addEventListener('click', function () {
+        if (!x.tinta) return;
+        mergi(x.tinta);
+        if (x.disabled) document.querySelector('.lb-close').focus({ preventScroll: true });
+      });
+      caseta.appendChild(x);
+      return x;
+    });
+    return function () {
+      Array.prototype.forEach.call(arguments, function (v, i) {
+        var x = b[i], img = x.querySelector('img');
+        x.tinta = v ? v.tinta : null;
+        x.disabled = !v;
+        x.classList.toggle('lb-hidden', !v);
+        if (!v) return;
+        x.querySelector('.lb-alt-nume').textContent = '„' + v.nume + '”';
+        x.setAttribute('aria-label', etichete[i] + ': ' + v.nume);
+        img.src = v.poza;
+        img.style.objectPosition = v.incadrare || '50% 50%';
+      });
+    };
+  };
 })();
 /* sfârșit main.js */

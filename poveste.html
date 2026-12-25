@@ -1,33 +1,25 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-372D4N3V0E"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-372D4N3V0E');
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Povestea Lucia Fashion — Artizanat cu Suflet</title>
   <meta name="description" content="Povestea Lucia Fashion — o călătorie prin pasiune, artizanat autentic și dragoste pentru frumusețea feminină." />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <meta property="og:title" content="Povestea Lucia Fashion" />
+  <meta property="og:title" content="Povestea Lucia Fashion — Artizanat cu Suflet" />
   <meta property="og:description" content="O călătorie prin pasiune, artizanat autentic și dragoste pentru frumusețea feminină." />
   <meta property="og:image" content="https://luciafashion.ro/assets/story/New_Board_In_a_luxurious_opulent_style_the_text_LUCIA_8XmWEi1e.jpg" />
-  <meta property="og:url" content="https://luciafashion.ro/poveste.html" />
+  <meta property="og:url" content="https://luciafashion.ro/poveste" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ro_RO" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Povestea Lucia Fashion" />
+  <meta name="twitter:title" content="Povestea Lucia Fashion — Artizanat cu Suflet" />
   <meta name="twitter:description" content="O călătorie prin pasiune, artizanat autentic și dragoste pentru frumusețea feminină." />
   <meta name="twitter:image" content="https://luciafashion.ro/assets/story/New_Board_In_a_luxurious_opulent_style_the_text_LUCIA_8XmWEi1e.jpg" />
   <meta name="keywords" content="Lucia Fashion poveste, Elena Tudoran, atelier croitorie București, design vestimentar autentic" />
   <meta name="author" content="Lucia Fashion" />
-  <link rel="canonical" href="https://luciafashion.ro/poveste.html" />
+  <link rel="canonical" href="https://luciafashion.ro/poveste" />
 
   <!-- Schema JSON-LD -->
   <script type="application/ld+json">
@@ -35,7 +27,7 @@
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "Povestea Lucia Fashion",
-    "url": "https://luciafashion.ro/poveste.html",
+    "url": "https://luciafashion.ro/poveste",
     "description": "Povestea Lucia Fashion — o călătorie prin pasiune, artizanat autentic și dragoste pentru frumusețea feminină.",
     "mainEntity": {
       "@type": "ClothingStore",
@@ -60,6 +52,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" /></noscript>
 
+  <link rel="stylesheet" href="css/comun.css?v=20261225" />
   <style>
     :root {
       --plum:    #3D1A5C;
@@ -80,98 +73,8 @@
       background: var(--black);
       color: var(--cream);
       font-family: var(--sans);
-      font-weight: 300;
-      overflow-x: hidden;
-    }
-
-    /* ── NAVBAR ── */
-    .navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.2rem 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(13,13,13,0.7);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201,168,112,0.1);
-    }
-    .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.1rem;
       font-weight: 400;
-      color: var(--cream);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-    }
-    .nav-logo span {
-      display: block;
-      font-family: var(--sans);
-      font-size: 0.55rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-top: 1px;
-    }
-    .nav-back { display: none; } /* ascuns — înlocuit cu nav complet */
-    .nav-links-poveste {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      margin: 0;
-      padding: 0;
-    }
-    .nav-links-poveste li a {
-      font-family: var(--sans);
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(248,245,242,0.7);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links-poveste li a:hover { color: var(--gold); }
-    @media (max-width: 768px) {
-      .nav-links-poveste { display: none; }
-      .nav-hamburger-poveste { display: flex !important; }
-    }
-
-    /* ── Meniu mobil overlay (fix: hamburgerul nu deschidea nimic) ── */
-    .nav-mobile-overlay-poveste {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(26,10,46,0.98);
-      backdrop-filter: blur(20px);
-      z-index: 1050;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2.5rem;
-    }
-    .nav-mobile-overlay-poveste.open { display: flex; }
-    .nav-mobile-overlay-poveste a {
-      font-family: var(--serif, 'Cormorant Garamond', serif);
-      font-size: 2rem;
-      font-weight: 300;
-      color: var(--cream, #F8F5F2);
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      opacity: 0.85;
-      transition: color 0.3s, opacity 0.3s;
-    }
-    .nav-mobile-overlay-poveste a:hover { opacity: 1; color: var(--gold, #C9A86C); }
-    .nav-mobile-close-poveste {
-      position: absolute;
-      top: 1.5rem; right: 1.5rem;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(248,245,242,0.5);
-      background: none; border: none; cursor: pointer;
-      font-family: var(--sans, 'Montserrat', sans-serif);
+      overflow-x: hidden;
     }
 
     /* ── HERO CINEMATIC ── */
@@ -207,10 +110,8 @@
     }
     .hero-eyebrow {
       font-family: var(--sans);
-      font-size: 0.6rem;
+      font-size: 0.95rem;
       font-weight: 500;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
       color: var(--gold);
       display: flex;
       align-items: center;
@@ -245,8 +146,8 @@
       font-family: var(--serif);
       font-size: clamp(1rem, 2vw, 1.3rem);
       font-style: italic;
-      font-weight: 300;
-      color: rgba(248,245,242,0.6);
+      font-weight: 400;
+      color: rgba(248,245,242,0.85);
       margin-top: 1.5rem;
       line-height: 1.7;
       opacity: 0;
@@ -255,8 +156,7 @@
     .hero-scroll {
       position: absolute;
       bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0; right: 0;
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -266,10 +166,8 @@
       animation: fadeUp 1s 1.2s forwards;
     }
     .hero-scroll span {
-      font-size: 0.55rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: rgba(248,245,242,0.4);
+      font-size: 0.95rem;
+      color: rgba(248,245,242,0.85);
     }
     .hero-scroll-line {
       width: 1px;
@@ -319,10 +217,8 @@
     /* ── CHAPTER LABEL ── */
     .chapter-label {
       font-family: var(--sans);
-      font-size: 0.58rem;
+      font-size: 0.95rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
       color: var(--gold);
       display: flex;
       align-items: center;
@@ -389,9 +285,9 @@
       color: var(--lavender);
     }
     .section-logo-text p {
-      font-size: 0.82rem;
+      font-size: 1rem;
       line-height: 2;
-      color: rgba(248,245,242,0.6);
+      color: rgba(248,245,242,0.85);
       margin-bottom: 1.2rem;
     }
     .gold-line {
@@ -402,9 +298,7 @@
     }
     .gold-line-bar { width: 36px; height: 1px; background: var(--gold); }
     .gold-line span {
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      font-size: 0.95rem;
       color: var(--gold);
     }
 
@@ -439,7 +333,7 @@
     .full-bleed-caption p {
       font-family: var(--serif);
       font-size: clamp(1.4rem, 3vw, 2.2rem);
-      font-weight: 300;
+      font-weight: 400;
       font-style: italic;
       color: var(--cream);
       max-width: 600px;
@@ -470,13 +364,13 @@
     .trio-item:hover img { transform: scale(1.04); }
     .trio-item-label {
       position: absolute;
-      bottom: 1.5rem;
-      left: 1.5rem;
+      bottom: 1rem;
+      left: 1rem;
+      padding: 0.3rem 0.8rem;
+      background: rgba(13,13,13,0.72);
       font-family: var(--sans);
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(248,245,242,0.6);
+      font-size: 1rem;
+      color: var(--cream);
     }
 
     /* ════════════════════════════
@@ -502,14 +396,14 @@
     }
     .craft-text h2 em { font-style: italic; color: var(--lavender); }
     .craft-text p {
-      font-size: 0.82rem;
+      font-size: 1rem;
       line-height: 2;
-      color: rgba(248,245,242,0.6);
+      color: rgba(248,245,242,0.85);
       margin-bottom: 1.2rem;
     }
     .craft-text blockquote {
       font-family: var(--serif);
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-style: italic;
       font-weight: 300;
       color: var(--lavender);
@@ -565,7 +459,7 @@
     .quote-section blockquote {
       font-family: var(--serif);
       font-size: clamp(1.8rem, 4vw, 3.2rem);
-      font-weight: 300;
+      font-weight: 400;
       font-style: italic;
       color: var(--cream);
       max-width: 800px;
@@ -576,9 +470,7 @@
     .quote-section blockquote em { color: var(--lavender); }
     .quote-section cite {
       font-family: var(--sans);
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      font-size: 0.95rem;
       color: var(--gold);
     }
 
@@ -642,9 +534,9 @@
     }
     .timeline-year {
       font-family: var(--sans);
-      font-size: 0.6rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.005em;
       color: var(--black);
       background: var(--gold);
       padding: 3px 8px;
@@ -670,9 +562,9 @@
       line-height: 1.2;
     }
     .timeline-text p {
-      font-size: 0.78rem;
+      font-size: 1rem;
       line-height: 1.95;
-      color: rgba(248,245,242,0.55);
+      color: rgba(248,245,242,0.85);
     }
     .timeline-img {
       overflow: hidden;
@@ -716,7 +608,10 @@
       .timeline-item.left .timeline-img,
       .timeline-item.right .timeline-img  { grid-column: 2; grid-row: 2; }
 
-      .timeline-node { flex-direction: row; }
+      .timeline-item.left .timeline-node, .timeline-item.right .timeline-node { align-self: start; align-items: flex-start; padding: 0.35rem 0 0 9px; }
+      .timeline-year { position: absolute; top: 0; left: 46px; margin: 0; }
+      .timeline-text, .timeline-text.right { padding: 2.4rem 0 0 14px; }
+      .timeline-item.left .timeline-img, .timeline-item.right .timeline-img { margin-left: 14px; }
     }
 
     /* ════════════════════════════
@@ -745,12 +640,12 @@
     }
     .cta-final h2 em { font-style: italic; color: var(--lavender); }
     .cta-final p {
-      font-size: 0.82rem;
-      color: rgba(248,245,242,0.5);
+      font-size: 1.3rem;
+      color: rgba(248,245,242,0.85);
       margin-bottom: 3rem;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1.1rem;
+      font-size: 1.3rem;
     }
     .cta-buttons {
       display: flex;
@@ -758,52 +653,30 @@
       justify-content: center;
       flex-wrap: wrap;
     }
-    .btn-gold {
+    .btn-gold, .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.6rem 1.9rem;
       font-family: var(--sans);
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--plum);
-      background: var(--gold);
-      padding: 16px 44px;
+      font-size: 1rem;
+      font-weight: 600;
       text-decoration: none;
+      border-radius: 3px;
+      color: #2A1240;
+      background: var(--gold);
       transition: all 0.3s;
-      display: inline-block;
     }
     .btn-gold:hover { background: #e0bf80; }
     .btn-outline-gold {
-      font-family: var(--sans);
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
       color: var(--cream);
       background: transparent;
-      border: 1px solid rgba(201,168,112,0.4);
-      padding: 16px 44px;
-      text-decoration: none;
-      transition: all 0.3s;
-      display: inline-block;
+      border: 1px solid rgba(201,168,112,0.7);
     }
     .btn-outline-gold:hover {
       background: rgba(201,168,112,0.1);
       border-color: var(--gold);
-    }
-
-    /* ── FOOTER ── */
-    .footer-mini {
-      background: var(--black);
-      border-top: 1px solid rgba(201,168,112,0.1);
-      padding: 2rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .footer-mini p {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      color: rgba(248,245,242,0.25);
     }
 
     /* ── ANIMATIONS ── */
@@ -814,7 +687,6 @@
 
     /* ── MOBILE ── */
     @media (max-width: 900px) {
-      .navbar { padding: 1rem 1.5rem; }
       .section-logo { grid-template-columns: 1fr; gap: 3rem; padding: 6rem 2rem 4rem; }
       .craft-section { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
       .craft-section.reverse { direction: ltr; }
@@ -828,7 +700,6 @@
       .mosaic-item:nth-child(1) { grid-column: span 2; }
       .mosaic-item:nth-child(4) { grid-column: span 1; }
       .cta-final { padding: 6rem 2rem; }
-      .footer-mini { flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-align: center; }
       .craft-images { height: 380px; }
     }
 
@@ -891,47 +762,55 @@
         "@type": "ListItem",
         "position": 2,
         "name": "Povestea Noastră",
-        "item": "https://luciafashion.ro/poveste.html"
+        "item": "https://luciafashion.ro/poveste"
       }
     ]
   }
   </script>
+  <script src="js/acord.js?v=20261225" data-pagini="pages/" defer></script>
 </head>
 <body>
 
   <!-- NAVBAR -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Meniu principal">
     <a href="index.html" class="nav-logo">
       Lucia Fashion
-      <span>Design Vestimentar</span>
+      <span>Design vestimentar</span>
     </a>
-    <ul class="nav-links-poveste">
-      <li><a href="index.html">Acasă</a></li>
-      <li><a href="pages/colectii.html">Colecții</a></li>
-      <li><a href="pages/lenjerii.html">Lenjerii</a></li>
+    <ul class="nav-links">
+      <li class="haine"><a href="pages/rochii-mireasa.html">Mireasă</a></li>
+      <li class="haine"><a href="pages/rochii-seara.html">Seară</a></li>
+      <li class="haine"><a href="pages/rochii-bal.html">Bal</a></li>
+      <li class="haine"><a href="pages/rochii-zi.html">De zi</a></li>
+      <li class="haine"><a href="pages/fuste-bluze-jachete.html">Fuste și bluze</a></li>
+      <li class="grup-nou"><a href="pages/lenjerii.html">Lenjerii de pat</a></li>
       <li><a href="pages/tablouri.html">Tablouri</a></li>
-      <li><a href="pages/despre.html">Despre noi</a></li>
+      <li class="grup-nou"><a href="pages/despre.html">Despre noi</a></li>
       <li><a href="pages/contact.html">Contact</a></li>
     </ul>
-    <!-- Mobile: buton hamburger -->
-    <button class="nav-hamburger-poveste" aria-label="Deschide meniul" onclick="document.getElementById('mobileNavPoveste').classList.add('open');document.body.style.overflow='hidden';" style="background:none;border:none;cursor:pointer;display:none;flex-direction:column;gap:5px;padding:4px;">
-      <span style="width:22px;height:1px;background:var(--cream);display:block;transition:all 0.3s;"></span>
-      <span style="width:22px;height:1px;background:var(--cream);display:block;transition:all 0.3s;"></span>
-      <span style="width:22px;height:1px;background:var(--cream);display:block;transition:all 0.3s;"></span>
+    <button class="nav-hamburger" type="button" aria-label="Deschide meniul" aria-expanded="false">
+      <span></span><span></span><span></span>
     </button>
   </nav>
 
-  <!-- Meniu mobil overlay -->
-  <div class="nav-mobile-overlay-poveste" id="mobileNavPoveste">
-    <button class="nav-mobile-close-poveste" aria-label="Închide meniul" onclick="document.getElementById('mobileNavPoveste').classList.remove('open');document.body.style.overflow='';">✕ Închide</button>
+  <!-- Meniul de pe telefon -->
+  <div class="nav-mobile-overlay">
+    <button class="nav-mobile-close" type="button">✕ Închide</button>
     <a href="index.html">Acasă</a>
-    <a href="pages/colectii.html">Colecții</a>
-    <a href="pages/lenjerii.html">Lenjerii</a>
+    <a href="pages/rochii-mireasa.html" class="haine">Rochii de mireasă</a>
+    <a href="pages/rochii-seara.html" class="haine">Rochii de seară</a>
+    <a href="pages/rochii-bal.html" class="haine">Rochii de bal</a>
+    <a href="pages/rochii-zi.html" class="haine">Rochii de zi</a>
+    <a href="pages/fuste-bluze-jachete.html" class="haine">Fuste, bluze și jachete</a>
+    <a href="pages/colectii.html" class="haine">Toate modelele</a>
+    <a href="pages/lenjerii.html" class="grup-nou">Lenjerii de pat</a>
     <a href="pages/tablouri.html">Tablouri</a>
-    <a href="pages/despre.html">Despre noi</a>
+    <a href="pages/despre.html" class="grup-nou">Despre noi</a>
     <a href="pages/contact.html">Contact</a>
+    <a class="nav-mobil-tel" href="tel:+40728304151">Sună: 0728 304 151</a>
   </div>
 
+  
   <!-- ══ HERO — VIDEO ══ -->
   <main>
   <section class="hero">
@@ -969,8 +848,8 @@
       <div class="section-logo-text">
         <div class="chapter-label reveal">Capitolul I</div>
         <h2 class="reveal reveal-delay-1">
-          Un Nume,<br>
-          O <em>Promisiune</em>
+          Un nume,<br>
+          o <em>promisiune</em>
         </h2>
         <p class="reveal reveal-delay-2">
           Lucia Fashion nu este doar un atelier. Este o promisiune făcută fiecărei femei care
@@ -984,7 +863,7 @@
         </p>
         <div class="gold-line reveal reveal-delay-3">
           <div class="gold-line-bar"></div>
-          <span>București · Sector 1 · Din 2009</span>
+          <span>București, sector 1, din 1997</span>
         </div>
       </div>
     </div>
@@ -1036,7 +915,7 @@
         <div class="chapter-label reveal">Capitolul II</div>
         <h2 class="reveal reveal-delay-1">
           Meșteșugul<br>
-          care <em>Oprește Timpul</em>
+          care <em>oprește timpul</em>
         </h2>
         <p class="reveal reveal-delay-2">
           Într-o lume a producției de masă, noi alegem calea mai grea și mai frumoasă —
@@ -1088,7 +967,7 @@
         <div class="chapter-label reveal">Capitolul III</div>
         <h2 class="reveal reveal-delay-1">
           Rochii care<br>
-          <em>Spun o Poveste</em>
+          <em>spun o poveste</em>
         </h2>
         <p class="reveal reveal-delay-2">
           De la rochii de mireasă cu trenă regală, la ținute de seară ce domină sala de bal —
@@ -1131,7 +1010,7 @@
     <div class="timeline-section">
       <div class="timeline-header reveal">
         <div class="chapter-label" style="justify-content: center;">Capitolul IV</div>
-        <h2>O Viață<br><em>Dedicată Frumosului</em></h2>
+        <h2>O viață<br><em>dedicată frumosului</em></h2>
       </div>
       <div class="timeline">
 
@@ -1160,7 +1039,7 @@
             <div class="timeline-year">1970</div>
           </div>
           <div class="timeline-text right">
-            <h3>„Mâini Îndemânatice"</h3>
+            <h3>„Mâini îndemânatice”</h3>
             <p>La 12 ani, Elena se înscrie la clubul „Mâini Îndemânatice" unde descoperă arta florilor din materiale textile, broderiei și ornamentului. Face coronițe pentru fete, împodobește lumânări — pasiunea se transformă în meșteșug.</p>
           </div>
         </div>
@@ -1221,7 +1100,7 @@
           </div>
           <div class="timeline-text right">
             <h3>Colecția de lenjerii de pat</h3>
-            <p>Aceeași grijă pentru detaliu, aceleași materiale de calitate — aplicate acum și lenjeriilorde pat din bumbac ramforsat 100%. Eleganța atelierului intră în dormitorul fiecărei cliente.</p>
+            <p>Aceeași grijă pentru detaliu, aceleași materiale de calitate — aplicate acum și lenjeriilor de pat din bumbac ramforsat 100%. Eleganța atelierului intră în dormitorul fiecărei cliente.</p>
           </div>
         </div>
 
@@ -1236,7 +1115,7 @@
           </div>
           <div class="timeline-text right">
             <h3>Jucăriile handmade</h3>
-            <p>Creativitatea nu are granițe. Elena extinde atelierul și în lumea copiilor — jucării handmade croite cu aceeași atenție și dragoste cu care îmbracă miresel și damele de onoare.</p>
+            <p>Creativitatea nu are granițe. Elena extinde atelierul și în lumea copiilor — jucării handmade croite cu aceeași atenție și dragoste cu care îmbracă miresele și damele de onoare.</p>
           </div>
         </div>
 
@@ -1244,7 +1123,7 @@
         <div class="timeline-item left reveal reveal-delay-3">
           <div class="timeline-text">
             <h3>Tablourile în acuarelă și ulei</h3>
-            <p>Creativitatea Elenei nu se oprește la textile. Din 2023, pictura devine o nouă formă de exprimare — tablouri în acuarelă și ulei, cu aceeași sensibilitate și atenție la detaliu care definesc tot ceea ce iese din atelierul Lucia Fashion. O nouă colecție de artă în curând.</p>
+            <p>Creativitatea Elenei nu se oprește la textile. Din 2023, pictura devine o nouă formă de exprimare — tablouri în acuarelă și ulei, cu aceeași sensibilitate și atenție la detaliu care definesc tot ceea ce iese din atelierul Lucia Fashion. <a href="pages/tablouri.html" style="color:var(--gold); text-decoration:underline; text-underline-offset:3px;">Vezi tablourile</a></p>
           </div>
           <div class="timeline-node">
             <div class="timeline-dot"></div>
@@ -1292,15 +1171,52 @@
   <!-- FOOTER MINI -->
   </main>
 
-  <footer class="footer-mini">
-    <span style="font-family: var(--serif); font-size: 1rem; color: rgba(248,245,242,0.4);">Lucia Fashion</span>
-    <p>© <span id="yr">2025</span> Lucia Fashion Design. Toate drepturile rezervate.</p>
-    <p>Str. Plutașilor 18, Sector 1, București</p>
+  <footer class="lf-subsol">
+    <div class="lf-subsol-in">
+      <div>
+        <p class="lf-subsol-nume">Lucia Fashion</p>
+        <p>Atelier de creație vestimentară. Fiecare piesă pornește de la personalitatea ta, nu doar de la măsuri. Elena Tudoran o gândește și o coase o singură dată, pentru tine.</p>
+      </div>
+      <div>
+        <h2>Creații</h2>
+        <ul>
+          <li><a href="pages/rochii-mireasa.html">Rochii de mireasă</a></li>
+          <li><a href="pages/rochii-seara.html">Rochii de seară</a></li>
+          <li><a href="pages/rochii-bal.html">Rochii de bal</a></li>
+          <li><a href="pages/rochii-zi.html">Rochii de zi</a></li>
+          <li><a href="pages/fuste-bluze-jachete.html">Fuste, bluze și jachete</a></li>
+          <li><a href="pages/colectii.html">Toate modelele</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Atelier</h2>
+        <ul>
+          <li><a href="pages/lenjerii.html">Lenjerii de pat</a></li>
+          <li><a href="pages/tablouri.html">Tablouri</a></li>
+          <li><a href="poveste.html">Povestea Elenei</a></li>
+          <li><a href="pages/despre.html">Despre noi</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="lf-subsol-contact">
+        <h2 style="margin:0">Scrie-ne sau sună</h2>
+        <a class="lf-tel" href="tel:+40728304151">0728 304 151</a>
+        <a href="https://wa.me/40728304151" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:contact@luciafashion.ro">contact@luciafashion.ro</a>
+        <a href="https://maps.google.com/?q=Lucia+fashion,+Strada+Plutasilor+18,+Bucuresti" target="_blank" rel="noopener">Str. Plutașilor 18, sector 1, București</a>
+        <p>Luni–vineri, 9:00–21:00. În weekend, cu programare.</p>
+        <a href="https://www.facebook.com/luciafashiondesign/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="lf-subsol-jos">
+      <p>© <span id="copyright-year">2026</span> Lucia Fashion Design. Creat cu ♥ pentru eleganță autentică.</p>
+      <p>Toate creațiile sunt reale. Unele imagini sunt prelucrate sau create cu AI.</p>
+      <a href="pages/confidentialitate.html">Confidențialitate</a>
+      <button type="button" data-setari-cookie>Setări cookie-uri</button>
+    </div>
   </footer>
 
   <script>
-    // Copyright year
-    document.getElementById('yr').textContent = new Date().getFullYear();
 
     // Scroll reveal
     const reveals = document.querySelectorAll('.reveal');
@@ -1325,6 +1241,6 @@
   </script>
 
   <!-- Main JS — fade transitions, cursor, hamburger -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261225"></script>
 </body>
 </html>

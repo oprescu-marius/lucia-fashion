@@ -1,0 +1,200 @@
+/* LUCIA FASHION: Colecții și paginile pe ocazii */
+/* ══════════════════════════════════════════════
+   COLECTII PAGE — Styles suplimentare față de style.css
+   Navbar și mobilul vin din style.css global.
+══════════════════════════════════════════════ */
+
+/* Page body override: fundalul acestei pagini e cream, nu deep-bg */
+body {
+  background-color: var(--cream);
+  color: var(--black);
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  background: var(--antet);
+  text-align: center;
+  padding: 8.5rem 2rem 2.6rem; /* loc pentru meniul fix */
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 1100px) { .page-header p { max-width: min(44em, 53vw); }
+}
+.page-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: 0;
+  line-height: 1.05;
+  position: relative;
+}
+.page-header p {
+  color: #E9DDF3;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 44em;
+  margin: 0.7rem auto 0;
+  text-wrap: balance;
+  position: relative;
+}
+.page-header .nota-ai { font-size: 0.88rem; color: rgba(248,245,242,0.8); }
+
+/* ── FILTERS ── */
+.filters-wrap {
+  background: var(--cream);
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: 1px solid #A98BC2;
+  color: var(--plum);
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 2rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.filter-btn:hover { background: var(--lavender); border-color: var(--lavender); }
+.filter-btn.active { background: var(--plum); border-color: var(--plum); color: var(--cream); }
+
+/* ── GRID ── */
+.grid-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+/* ── CARD ── */
+/* fără casetă albă: poza și textul stau direct pe crem */
+.product-card {
+  background: none;
+  border: 0;
+  overflow: visible;
+  cursor: pointer;
+}
+.product-img {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #EFE9E4;
+}
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-img img { transform: scale(1.06); }
+
+.product-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: var(--plum);
+  color: #F8F5F2;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 2px;
+}
+.product-badge.gold { background: var(--gold); color: var(--plum); }
+
+.photo-count {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: rgba(13,13,13,0.6);
+  color: white;
+  font-size: 0.95rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  letter-spacing: 0.005em;
+}
+
+.product-info { padding: 0.9rem 0.2rem 1rem; }
+.product-category {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--violet);
+  margin-bottom: 0.3rem;
+}
+.product-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--plum);
+  line-height: 1.2;
+}
+.product-name button { all: unset; cursor: inherit; }
+.product-card:focus-within { outline: 3px solid var(--violet); outline-offset: 3px; }
+.product-card:focus-within:not(:has(:focus-visible)) { outline: none; }
+/* descrierea, pe paginile pe ocazii */
+.product-desc {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #4A3B57;
+}
+
+.hidden { display: none !important; }
+
+/* Pe touch devices: dezactivăm hover ca primul tap să meargă direct la click */
+@media (hover: none) {
+  .product-card:hover {
+    transform: none;
+    box-shadow: 0 2px 12px rgba(61,26,92,0.08);
+  }
+  .product-card:hover .product-img img { transform: none; }
+}
+
+/* ══ MOBILE ══ */
+@media (max-width: 900px) {
+  .page-header { padding: 8rem 1.5rem 2.5rem; }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .filters-wrap { padding: 0.8rem 1rem; gap: 0.4rem; }
+}
+
+@media (max-width: 600px) {
+  .page-header { padding: 7rem 1rem 2rem; }
+  .filters-wrap {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding: 0.8rem 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filters-wrap::-webkit-scrollbar { display: none; }
+  .filter-btn { flex-shrink: 0; }
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .product-name { font-size: 1.2rem; }
+  .product-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+  .product-info { padding: 0.7rem 0.1rem 0.9rem; }
+  .grid-wrap { padding: 1.5rem 0.8rem 4rem; }
+}
+
+@media (max-width: 380px) {
+  .products-grid { grid-template-columns: 1fr; }
+}

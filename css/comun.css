@@ -1,0 +1,310 @@
+/* ============================================
+   LUCIA FASHION: meniul, subsolul și acordul pentru cookie-uri
+   Se încarcă pe toate paginile, și pe Povestea (care nu folosește style.css).
+   ============================================ */
+
+/* ── Meniul ── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.3rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  transition: padding 0.4s ease, background-color 0.4s ease;
+  background: linear-gradient(to bottom, rgba(13,13,13,0.45) 0%, transparent 100%);
+}
+.navbar.scrolled {
+  background: rgba(26,10,46,0.96);
+  padding: 0.7rem 4rem;
+  border-bottom: 1px solid rgba(201,168,112,0.15);
+}
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #F8F5F2;
+  text-decoration: none;
+}
+.nav-logo span {
+  margin-top: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #C9A86C;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 1.75vw, 1.9rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  position: relative;
+  display: block;
+  padding: 0.6rem 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--meniu, #F8F5F2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+/* Trei grupuri: hainele (în lavandă), lenjerii și tablouri, atelierul. Linia aurie le desparte. */
+.nav-links .haine, .nav-mobile-overlay .haine { --meniu: #D9BFEA; }
+.nav-links .grup-nou {
+  --loc: clamp(0.55rem, 1.1vw, 1.1rem);
+  position: relative;
+  margin-left: var(--loc);
+}
+.nav-links .grup-nou::before {
+  content: '';
+  position: absolute;
+  left: calc((clamp(1.1rem, 1.75vw, 1.9rem) + var(--loc)) / -2);
+  top: calc(50% - 0.575rem);
+  height: 1.15rem;
+  border-left: 1px solid rgba(201,168,108,0.55);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0.35rem;
+  width: 0;
+  height: 1px;
+  background: #C9A86C;
+  transition: width 0.3s ease;
+}
+.nav-links a:hover, .nav-links a.active { color: #E8D5A3; }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.nav-hamburger span { display: block; width: 26px; height: 2px; background: #F8F5F2; }
+
+.nav-mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  overflow-y: auto;
+  background: #1A0A2E;
+  padding: 4.5rem 1.5rem 2rem;
+}
+.nav-mobile-overlay.open { display: block; }
+.nav-mobile-overlay a {
+  display: block;
+  padding: 0.55rem 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--meniu, #F8F5F2);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(248,245,242,0.12);
+}
+.nav-mobile-overlay .grup-nou { margin-top: 1.5rem; }
+.nav-mobile-overlay a:hover, .nav-mobile-overlay a.active { color: #E8D5A3; }
+.nav-mobile-overlay a.nav-mobil-tel { margin-top: 1.4rem; border: 0; font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 600; color: #E8D5A3; }
+.nav-mobile-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  min-height: 48px;
+  padding: 0 0.6rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #F8F5F2;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.navbar a:focus-visible, .navbar button:focus-visible, .nav-mobile-overlay a:focus-visible, .nav-mobile-overlay button:focus-visible,
+.lf-subsol a:focus-visible, .lf-subsol button:focus-visible { outline: 2px solid #C9A86C; outline-offset: 3px; }
+
+@media (max-width: 1180px) {
+  .navbar, .navbar.scrolled { padding: 0.8rem 2rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+}
+@media (max-width: 600px) {
+  .navbar, .navbar.scrolled { padding: 0.6rem 1.2rem; }
+  .nav-logo { font-size: 1.55rem; }
+}
+
+/* ── Subsolul ── */
+.lf-subsol {
+  font-variant-numeric: lining-nums;
+  position: relative;
+  z-index: 2;
+  background: #140922;
+  color: rgba(248,245,242,0.88);
+  border-top: 1px solid rgba(201,168,112,0.22);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+}
+.lf-subsol-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 4.5rem 4rem 3rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+  gap: 3rem;
+}
+.lf-subsol a, .lf-subsol button {
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.lf-subsol a:hover, .lf-subsol button:hover { color: #E8D5A3; text-decoration: underline; text-underline-offset: 4px; }
+.lf-subsol p.lf-subsol-nume { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; font-weight: 600; line-height: 1; color: #F8F5F2; margin: 0 0 1rem; }
+.lf-subsol p { font-size: 1rem; letter-spacing: 0; line-height: 1.6; margin: 0; max-width: 30ch; }
+.lf-subsol h2 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: #C9A86C; margin: 0 0 0.7rem; }
+.lf-subsol ul { list-style: none; margin: 0; padding: 0; }
+.lf-subsol li { padding: 0; }
+.lf-subsol li a { display: inline-block; padding: 0.32rem 0; }
+.lf-subsol-contact { display: grid; gap: 0.35rem; }
+.lf-subsol-contact a { display: inline-block; padding: 0.28rem 0; }
+.lf-subsol-jos a, .lf-subsol-jos button { min-height: 28px; display: inline-flex; align-items: center; }
+.lf-subsol-contact .lf-tel { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 600; line-height: 1.1; color: #F8F5F2; font-variant-numeric: lining-nums; }
+.lf-subsol-jos {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem 4rem 2rem;
+  border-top: 1px solid rgba(248,245,242,0.14);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font-size: 0.95rem;
+  color: rgba(248,245,242,0.74);
+}
+.lf-subsol-jos p { font-size: 0.95rem; max-width: none; }
+.lf-subsol-jos p:first-child { margin-right: auto; }
+
+/* ── Acordul pentru cookie-uri: bandă jos, nu blochează pagina ── */
+.lf-acord {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1040;
+  background: #F8F5F2;
+  color: #2A1240;
+  border-top: 3px solid #7B3FA0;
+  box-shadow: 0 -6px 24px rgba(13,13,13,0.22);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.lf-acord-in { max-width: 1440px; margin: 0 auto; padding: 0.9rem 4rem; display: flex; align-items: center; gap: 0.8rem 1.6rem; }
+.lf-acord p { flex: 1 1 auto; margin: 0; font-size: 1rem; letter-spacing: 0; line-height: 1.5; color: inherit; }
+.lf-acord a { color: #6A3290; text-decoration: underline; text-underline-offset: 3px; }
+.lf-acord button {
+  flex: 0 0 auto;
+  min-width: 8rem;
+  min-height: 46px;
+  padding: 0 1.4rem;
+  font: 600 1rem 'Montserrat', sans-serif;
+  color: #F8F5F2;
+  background: #3D1A5C;
+  border: 1px solid #3D1A5C;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.lf-acord button:hover { background: #7B3FA0; border-color: #7B3FA0; }
+.lf-acord button:focus-visible, .lf-acord a:focus-visible { outline: 3px solid #7B3FA0; outline-offset: 2px; }
+
+@media (max-width: 1000px) {
+  .lf-subsol-in { grid-template-columns: 1fr 1fr; padding: 3.5rem 2rem 2.5rem; }
+  .lf-subsol-jos { padding: 1.4rem 2rem 2rem; }
+  .lf-acord-in { padding: 0.9rem 2rem; }
+}
+@media (max-width: 600px) {
+  .lf-subsol-in { padding: 3rem 1.2rem 2.2rem; gap: 2.2rem 1.4rem; }
+  .lf-subsol-in > :first-child, .lf-subsol-contact { grid-column: 1 / -1; }
+  .lf-subsol-contact { order: -1; }
+  .lf-subsol-in > :first-child { order: -2; }
+  .lf-subsol p { max-width: none; }
+  .lf-subsol li a { padding: 0.5rem 0; }
+  .lf-subsol-jos { padding: 1.3rem 1.2rem 1.8rem; flex-direction: column; gap: 0.7rem; }
+  .lf-subsol-jos button { min-height: 32px; }
+  .lf-acord-in { flex-wrap: wrap; padding: 0.8rem 1.2rem 1rem; }
+  .lf-acord p { flex-basis: 100%; }
+  .lf-acord button { flex: 1 1 0; min-width: 0; }
+}
+
+.ascuns-vizual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Antetele: același mov închis pe toate paginile, cu broderia Elenei ──
+   Macii și margaretele sunt desenate după tabloul „Maci Albaștri cu Margarete”.
+   Pe ecrane mici nu e loc lângă text, deci broderia nu se încarcă deloc. */
+:root { --antet: linear-gradient(160deg, #1F0F35 0%, #3D1A5C 58%, #2A1345 100%); }
+@media (min-width: 1100px) {
+  .page-header::before, .page-hero::before, .lenjerii-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../assets/broderie/stanga.webp') left bottom no-repeat, url('../assets/broderie/dreapta.webp') right bottom no-repeat;
+    background-size: auto clamp(220px, 20vw, 345px);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  /* la Lenjerii textul stă în stânga, deci florile numai în dreapta, mai mari */
+  .lenjerii-hero::before {
+    background: url('../assets/broderie/dreapta.webp') right bottom no-repeat;
+    background-size: auto min(27vw, 88%);
+  }
+  .page-hero::after { display: none; }
+  .page-hero > * { position: relative; }
+}
+
+/* ── Unde ai rămas: cadru auriu, o clipă, după ce închizi o fereastră cu poze ── */
+.aici { animation: lfAici 1.7s ease-out; }
+@keyframes lfAici {
+  0%, 55% { outline: 3px solid #C9A86C; outline-offset: 4px; }
+  100% { outline: 3px solid rgba(201,168,108,0); outline-offset: 4px; }
+}
+
+/* ── Cursorul: ac cu ață (js/main.js) ──
+   Clasa ac-activ apare doar când e folosit un mouse. Fără ea rămâne cursorul obișnuit. */
+html.ac-activ.ac-activ.ac-activ *:not(input):not(textarea):not(select):not(option) { cursor: none !important; }
+.ac, .ac-ata { position: fixed; top: 0; left: 0; z-index: 2147483000; pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
+html.ac-activ .ac, html.ac-activ .ac-ata { opacity: 1; }
+html.ac-ascuns .ac, html.ac-ascuns .ac-ata { opacity: 0; }
+.ac { width: 64px; height: 72px; margin: -2px 0 0 -2px; will-change: transform; }
+.ac svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 2px 2px; transition: transform 0.18s ease; }
+.ac circle { opacity: 0; transition: opacity 0.18s ease; }
+.ac.peste svg { transform: scale(1.06); }
+.ac.peste circle { opacity: 1; }
+.ac.apasat svg { transform: translate(-2.5px, -3px) scale(1.06); transition-duration: 0.06s; }
+.ac-ata { width: 100%; height: 100%; }
+@media print { .ac, .ac-ata { display: none; } }

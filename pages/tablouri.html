@@ -1,41 +1,33 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-372D4N3V0E"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-372D4N3V0E');
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tablouri — Lucia Fashion</title>
-  <meta name="description" content="Tablouri în ulei realizate de Elena Tudoran — picturi originale cu peisaje, iarnă, păduri și flori. Unicat, semnate și disponibile la comandă." />
+  <meta name="description" content="Tablouri în ulei și acuarelă pictate de Elena Tudoran: peisaje, iarnă, păduri și flori. Lucrări originale, semnate, disponibile la comandă." />
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://luciafashion.ro/pages/tablouri.html" />
+  <meta property="og:url" content="https://luciafashion.ro/pages/tablouri" />
   <meta property="og:title" content="Tablouri — Lucia Fashion" />
-  <meta property="og:description" content="Tablouri în ulei realizate de Elena Tudoran — picturi originale unicat." />
+  <meta property="og:description" content="Tablouri în ulei și acuarelă pictate de Elena Tudoran: peisaje, iarnă, păduri și flori. Lucrări originale, semnate, disponibile la comandă." />
   <meta property="og:image" content="https://luciafashion.ro/assets/tablouri/t01.jpg" />
   <meta property="og:locale" content="ro_RO" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tablouri — Lucia Fashion" />
-  <meta name="twitter:description" content="Tablouri în ulei realizate de Elena Tudoran — picturi originale unicat." />
+  <meta name="twitter:description" content="Tablouri în ulei și acuarelă pictate de Elena Tudoran: peisaje, iarnă, păduri și flori. Lucrări originale, semnate, disponibile la comandă." />
   <meta name="twitter:image" content="https://luciafashion.ro/assets/tablouri/t01.jpg" />
   <meta name="keywords" content="tablouri ulei Elena Tudoran, picturi originale București, tablouri unicat de vânzare, peisaje românești" />
   <meta name="author" content="Lucia Fashion" />
-  <link rel="canonical" href="https://luciafashion.ro/pages/tablouri.html" />
+  <link rel="canonical" href="https://luciafashion.ro/pages/tablouri" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Tablouri — Lucia Fashion",
-    "url": "https://luciafashion.ro/pages/tablouri.html",
+    "url": "https://luciafashion.ro/pages/tablouri",
     "description": "Tablouri în ulei realizate de Elena Tudoran.",
     "provider": { "@type": "ClothingStore", "name": "Lucia Fashion", "url": "https://luciafashion.ro" }
   }
@@ -46,7 +38,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.css?v=20261225" />
+  <link rel="stylesheet" href="../css/comun.css?v=20261225" />
+  <link rel="stylesheet" href="../css/fereastra.css?v=20261225" />
 
   <style>
     /* ── BODY: fundal întunecat ca o galerie ── */
@@ -57,26 +51,17 @@
 
     /* ── PAGE HEADER ── */
     .page-header {
-      background: linear-gradient(160deg, #1a0f2e 0%, #3D1A5C 60%, #1a0f2e 100%);
+      background: var(--antet);
       text-align: center;
       padding: 9rem 2rem 4rem;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid rgba(201,168,224,0.12);
     }
-    .page-header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A8E0' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      pointer-events: none;
-    }
     .page-header-eyebrow {
       font-family: var(--font-sans);
-      font-size: 0.65rem;
+      font-size: 0.95rem;
       font-weight: 500;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 1rem;
       position: relative;
@@ -86,15 +71,13 @@
       font-size: clamp(2.5rem, 5vw, 4rem);
       font-weight: 300;
       color: var(--cream);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.02em;
       position: relative;
       margin-bottom: 0.5rem;
     }
     .page-header p {
       color: var(--lavender);
-      font-size: 0.78rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      font-size: 0.95rem;
       font-family: var(--font-sans);
       position: relative;
     }
@@ -115,22 +98,17 @@
       gap: 0.5rem;
       flex-wrap: wrap;
       justify-content: center;
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      backdrop-filter: blur(8px);
     }
     .filter-btn {
+      min-height: 44px;
       background: transparent;
-      border: 1px solid rgba(201,168,224,0.25);
-      color: var(--lavender);
-      padding: 0.4rem 1.2rem;
+      border: 1px solid rgba(201,168,224,0.45);
+      color: #E3D2F0;
+      padding: 0 1.2rem;
       border-radius: 2rem;
       font-family: var(--font-sans);
-      font-size: 0.68rem;
+      font-size: 1rem;
       font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
@@ -221,252 +199,23 @@
     .tablou-card:hover .tablou-overlay { opacity: 1; }
     .tablou-overlay-cat {
       font-family: var(--font-sans);
-      font-size: 0.58rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 0.3rem;
     }
     .tablou-overlay-title {
       font-family: var(--font-serif);
-      font-size: 1rem;
+      font-size: 1.3rem;
       font-style: italic;
       color: var(--cream);
       line-height: 1.3;
     }
 
     .tablou-card.hidden { display: none; }
-
-    /* ── LIGHTBOX ── */
-    .lightbox-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5,2,15,0.97);
-      z-index: 2000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      /* Forțăm cursorul vizibil — cursorul custom dispare pe fond negru */
-      cursor: auto !important;
-    }
-    .lightbox-overlay.open { display: flex; }
-    .lightbox-overlay * { cursor: auto !important; }
-    .lightbox-overlay button,
-    .lightbox-overlay a { cursor: pointer !important; }
-
-    .lb-inner {
-      background: #120b20;
-      border-radius: 4px;
-      max-width: 960px;
-      width: calc(100% - 2rem);
-      max-height: 92vh;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 55% 45%;
-      position: relative;
-    }
-
-    /* Stânga: imagine pe fond întunecat */
-    .lb-gallery {
-      background: #1a0f2e;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      min-height: 480px;
-      position: relative;
-    }
-    .lb-img-wrap {
-      position: relative;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .lb-img-wrap img {
-      width: 100%;
-      max-height: 500px;
-      object-fit: contain;
-      border-radius: 2px;
-      position: absolute;
-      top: 0; left: 0;
-      transition: opacity 0.45s ease;
-      filter: contrast(1.08) saturate(1.15) brightness(1.04);
-      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
-    }
-    .lb-img-wrap img.lb-active   { opacity: 1; position: relative; }
-    .lb-img-wrap img.lb-inactive { opacity: 0; position: absolute; }
-
-    /* Săgeți */
-    .lb-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(201,168,112,0.1);
-      border: 1px solid rgba(201,168,112,0.2);
-      color: var(--gold);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: all 0.2s;
-      z-index: 5;
-    }
-    .lb-nav-btn:hover { background: rgba(201,168,112,0.25); border-color: var(--gold); }
-    .lb-prev { left: 0.4rem; }
-    .lb-next { right: 0.4rem; }
-
-    /* ── ZOOM FULLSCREEN — click pe tablou îl mărește pe tot ecranul ── */
-    .lightbox-overlay .lb-img-wrap img { cursor: zoom-in !important; }
-    .lightbox-overlay.zoomed .lb-inner {
-      max-width: 100vw;
-      width: 100vw;
-      max-height: 100vh;
-      height: 100vh;
-      grid-template-columns: 1fr;
-      border-radius: 0;
-      background: #0a0612;
-    }
-    .lightbox-overlay.zoomed .lb-info,
-    .lightbox-overlay.zoomed .lb-hint { display: none; }
-    .lightbox-overlay.zoomed .lb-gallery { min-height: 100vh; padding: 0; }
-    .lightbox-overlay.zoomed .lb-img-wrap { height: 100vh; }
-    .lightbox-overlay.zoomed .lb-img-wrap img {
-      max-height: 100vh;
-      height: 100vh;
-      width: 100vw;
-      object-fit: contain;
-      border-radius: 0;
-      box-shadow: none;
-      cursor: zoom-out !important;
-    }
-    .lightbox-overlay.zoomed .lb-img-wrap img.lb-active { animation: lbZoomPop 0.3s ease; }
-    @keyframes lbZoomPop { from { transform: scale(0.96); } to { transform: scale(1); } }
-    .lightbox-overlay.zoomed .lb-counter {
-      position: absolute;
-      bottom: 1.2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 6;
-      margin: 0;
-      font-size: 0.65rem;
-      color: rgba(248,245,242,0.6);
-    }
-    .lightbox-overlay.zoomed .lb-nav-btn { width: 48px; height: 48px; font-size: 1.2rem; }
-    .lightbox-overlay.zoomed .lb-prev { left: 1.2rem; }
-    .lightbox-overlay.zoomed .lb-next { right: 1.2rem; }
-
-    .lb-counter {
-      font-family: var(--font-sans);
-      font-size: 0.55rem;
-      letter-spacing: 0.15em;
-      color: rgba(248,245,242,0.3);
-      margin-top: 0.8rem;
-    }
-
-    /* Dreapta: detalii */
-    .lb-info {
-      padding: 2.5rem 2rem 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      overflow-y: auto;
-      background: #120b20;
-      border-left: 1px solid rgba(201,168,108,0.12);
-    }
-    .lb-cat {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .lb-name {
-      font-family: var(--font-serif);
-      font-size: 1.9rem;
-      font-weight: 400;
-      color: var(--cream);
-      line-height: 1.2;
-      font-style: italic;
-    }
-    .lb-divider { width: 40px; height: 2px; background: var(--gold); flex-shrink: 0; }
-    .lb-technique {
-      font-family: var(--font-sans);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      color: var(--lavender);
-      opacity: 0.85;
-    }
-    .lb-desc {
-      font-size: 0.88rem;
-      line-height: 1.85;
-      color: rgba(248,245,242,0.72);
-      font-family: var(--font-sans);
-      font-weight: 300;
-    }
-    .lb-cta {
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(248,245,242,0.12);
-    }
-    .lb-cta a {
-      display: inline-block;
-      background: var(--plum);
-      color: var(--cream);
-      padding: 0.7rem 1.6rem;
-      font-family: var(--font-sans);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 2px;
-      transition: background 0.2s;
-    }
-    .lb-cta a:hover { background: var(--violet); }
-    .lb-cta a { background: var(--gold); color: var(--plum); }
-    .lb-cta a:hover { background: var(--lavender); color: var(--plum); }
-
-    /* Buton închidere — în colțul cardului */
-    .lb-close {
-      position: absolute;
-      top: 0.8rem;
-      right: 0.8rem;
-      background: transparent;
-      color: var(--cream);
-      border: 1px solid rgba(248,245,242,0.3);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2200;
-      transition: background 0.2s;
-    }
-    .lb-close:hover { background: var(--violet); }
-
-    /* Hint ESC în colțul stâng jos */
-    .lb-hint {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-sans);
-      font-size: 0.62rem;
-      letter-spacing: 0.15em;
-      color: rgba(201,168,224,0.4);
-      z-index: 2200;
-      pointer-events: none;
-    }
+    .tablou-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .tablou-card:focus-visible .tablou-overlay { opacity: 1; }
+    @media (hover: none) { .tablou-overlay { opacity: 1; padding: 0.8rem; } }
 
     /* ── CTA SECTION ── */
     .cta-section {
@@ -485,42 +234,30 @@
     }
     .cta-section p {
       color: var(--lavender);
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
+      font-size: 1rem;
+      letter-spacing: 0.005em;
       margin-bottom: 2rem;
       max-width: 480px;
       margin-left: auto;
       margin-right: auto;
     }
     .cta-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      min-height: 52px;
       background: var(--gold);
-      color: var(--plum);
-      padding: 0.9rem 2.5rem;
+      color: #2A1240;
+      padding: 0.6rem 2rem;
       font-family: var(--font-sans);
-      font-size: 0.72rem;
+      font-size: 1rem;
       font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
       text-decoration: none;
-      border-radius: 2px;
-      transition: opacity 0.2s;
+      border-radius: 3px;
+      transition: background 0.2s;
     }
-    .cta-btn:hover { opacity: 0.85; }
+    .cta-btn:hover { background: var(--gold-light); }
 
-    /* ── FOOTER ── */
-    .site-footer {
-      background: #07041a !important;
-      border-top: 1px solid rgba(201,168,224,0.08);
-    }
 
-    /* ── MOBILE ── */
-    @media (max-width: 700px) {
-      .lb-inner { grid-template-columns: 1fr; max-height: 95vh; overflow-y: auto; }
-      .lb-gallery { min-height: 260px; padding: 1rem; }
-      .lb-info { padding: 1.5rem 1.2rem; }
-      .lb-name { font-size: 1.4rem; }
-    }
     @media (max-width: 600px) {
       .filters-wrap { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       .filters-wrap::-webkit-scrollbar { display: none; }
@@ -542,61 +279,71 @@
         "@type": "ListItem",
         "position": 2,
         "name": "Tablouri",
-        "item": "https://luciafashion.ro/pages/tablouri.html"
+        "item": "https://luciafashion.ro/pages/tablouri"
       }
     ]
   }
   </script>
+  <script src="../js/acord.js?v=20261225" data-pagini="" defer></script>
 </head>
 <body>
 
-  <div class="cursor"></div>
-  <div class="cursor-follower"></div>
 
   <!-- NAVBAR -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Meniu principal">
     <a href="../index.html" class="nav-logo">
       Lucia Fashion
-      <span>Design Vestimentar</span>
+      <span>Design vestimentar</span>
     </a>
     <ul class="nav-links">
-      <li><a href="../index.html">Acasă</a></li>
-      <li><a href="colectii.html">Colecții</a></li>
-      <li><a href="lenjerii.html">Lenjerii</a></li>
-      <li><a href="tablouri.html" class="active">Tablouri</a></li>
-      <li><a href="despre.html">Despre noi</a></li>
+      <li class="haine"><a href="rochii-mireasa.html">Mireasă</a></li>
+      <li class="haine"><a href="rochii-seara.html">Seară</a></li>
+      <li class="haine"><a href="rochii-bal.html">Bal</a></li>
+      <li class="haine"><a href="rochii-zi.html">De zi</a></li>
+      <li class="haine"><a href="fuste-bluze-jachete.html">Fuste și bluze</a></li>
+      <li class="grup-nou"><a href="lenjerii.html">Lenjerii de pat</a></li>
+      <li><a href="tablouri.html" class="active" aria-current="page">Tablouri</a></li>
+      <li class="grup-nou"><a href="despre.html">Despre noi</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <button class="nav-hamburger" aria-label="Meniu">
+    <button class="nav-hamburger" type="button" aria-label="Deschide meniul" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
-  <div class="nav-mobile-overlay">
-    <button class="nav-mobile-close">✕ Închide</button>
-    <a href="../index.html">Acasă</a>
-    <a href="colectii.html">Colecții</a>
-    <a href="lenjerii.html">Lenjerii</a>
-    <a href="tablouri.html">Tablouri</a>
-    <a href="despre.html">Despre noi</a>
-    <a href="contact.html">Contact</a>
-  </div>
 
+  <!-- Meniul de pe telefon -->
+  <div class="nav-mobile-overlay">
+    <button class="nav-mobile-close" type="button">✕ Închide</button>
+    <a href="../index.html">Acasă</a>
+    <a href="rochii-mireasa.html" class="haine">Rochii de mireasă</a>
+    <a href="rochii-seara.html" class="haine">Rochii de seară</a>
+    <a href="rochii-bal.html" class="haine">Rochii de bal</a>
+    <a href="rochii-zi.html" class="haine">Rochii de zi</a>
+    <a href="fuste-bluze-jachete.html" class="haine">Fuste, bluze și jachete</a>
+    <a href="colectii.html" class="haine">Toate modelele</a>
+    <a href="lenjerii.html" class="grup-nou">Lenjerii de pat</a>
+    <a href="tablouri.html" class="active">Tablouri</a>
+    <a href="despre.html" class="grup-nou">Despre noi</a>
+    <a href="contact.html">Contact</a>
+    <a class="nav-mobil-tel" href="tel:+40728304151">Sună: 0728 304 151</a>
+  </div>
+  
   <!-- PAGE HEADER -->
   <main>
   <div class="page-header">
     <p class="page-header-eyebrow">✦ Galerie de artă</p>
     <h1>Tablouri</h1>
-    <p>Ulei pe pânză · Elena Tudoran</p>
+    <p>Ulei și acuarelă, pictate de Elena Tudoran</p>
     <div class="page-header-line"></div>
   </div>
 
   <!-- FILTERS -->
   <div class="filters-wrap">
-    <button class="filter-btn active" data-filter="all">Toate</button>
-    <button class="filter-btn" data-filter="peisaje">Peisaje</button>
-    <button class="filter-btn" data-filter="iarna">Iarnă</button>
-    <button class="filter-btn" data-filter="padure">Pădure</button>
-    <button class="filter-btn" data-filter="flori">Flori</button>
+    <button type="button" class="filter-btn active" data-filter="all">Toate</button>
+    <button type="button" class="filter-btn" data-filter="peisaje">Peisaje</button>
+    <button type="button" class="filter-btn" data-filter="iarna">Iarnă</button>
+    <button type="button" class="filter-btn" data-filter="padure">Pădure</button>
+    <button type="button" class="filter-btn" data-filter="flori">Flori</button>
   </div>
 
   <!-- GRID -->
@@ -607,31 +354,30 @@
   <!-- CTA -->
   <div class="cta-section">
     <h2>Îți place un tablou?</h2>
-    <p>Toate lucrările sunt originale, pictate și semnate de Elena Tudoran. Contactează-ne pentru detalii despre disponibilitate și prețuri.</p>
+    <p>Toate lucrările sunt originale, pictate și semnate de Elena Tudoran. Scrie-ne pentru disponibilitate și prețuri.</p>
     <a href="contact.html?subiect=Tablou" class="cta-btn">Comandă un tablou</a>
   </div>
 
-  <!-- LIGHTBOX -->
-  <div class="lightbox-overlay" id="lightbox">
-    <div class="lb-hint">ESC · click în afară · ← →</div>
-    <div class="lb-inner">
+  <!-- FEREASTRA CU DETALII, la fel ca la rochii (css/fereastra.css) -->
+  <div class="lightbox-overlay lb-tablou" id="lightbox">
+    <div class="lightbox-inner">
+      <button type="button" class="lb-close" id="lbClose" aria-label="Închide">✕</button>
       <div class="lb-gallery">
         <div class="lb-img-wrap" id="lbImgWrap">
-          <img class="lb-active"   id="lbImgA" src="" alt="" />
-          <img class="lb-inactive" id="lbImgB" src="" alt="" />
+          <img alt="" class="lb-main-img lb-active" id="lbImgA">
+          <img alt="" class="lb-main-img lb-inactive" id="lbImgB">
         </div>
-        <div class="lb-counter" id="lbCounter">1 / 17</div>
-        <button class="lb-nav-btn lb-prev" id="lbPrev">&#8592;</button>
-        <button class="lb-nav-btn lb-next" id="lbNext">&#8594;</button>
+        <div class="lb-counter" id="lbTehnica"></div>
       </div>
       <div class="lb-info">
-        <button class="lb-close" id="lbClose">&times;</button>
-        <div class="lb-cat"   id="lbCat"></div>
-        <div class="lb-name"  id="lbName"></div>
-        <div class="lb-divider"></div>
-        <div class="lb-technique" id="lbTechnique"></div>
-        <div class="lb-desc"  id="lbDesc"></div>
-        <div class="lb-cta"><a id="lbOrder" href="contact.html" onclick="this.href='contact.html?subiect=Tablou&tablou='+encodeURIComponent(window.__currentTablou||'');">Comandă acest tablou</a></div>
+        <p class="lb-cat" id="lbCat"></p>
+        <h2 class="lb-name" id="lbName"></h2>
+        <p class="lb-desc" id="lbDesc"></p>
+        <div class="lb-actions">
+          <a class="lb-wa" id="lbWa" href="https://wa.me/40728304151" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-7L7 20v-3.5H5.5A2.5 2.5 0 0 1 3 14V7a2.5 2.5 0 0 1 2.5-2.5Z"/><path d="M8.2 10.6h.01M12 10.6h.01M15.8 10.6h.01" stroke-width="2.3"/></svg>Vreau tabloul, pe WhatsApp</a>
+          <a id="lbForm" href="contact.html?subiect=Tablou">Scrie în formular</a>
+          <a href="tel:+40728304151"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 3.6h3.1l1.6 4.1-2 1.5a12.6 12.6 0 0 0 6.5 6.5l1.5-2 4.1 1.6v3.1a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3.6 5.8a2 2 0 0 1 2-2.2Z"/></svg>0728 304 151</a>
+        </div>
       </div>
     </div>
   </div>
@@ -639,46 +385,60 @@
   <!-- FOOTER -->
   </main>
 
-  <footer class="footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="nav-logo">Lucia Fashion<span>Design Vestimentar</span></div>
-        <p>Atelier de creație vestimentară — produse unicat, rochii elegante, rochii de mireasă, fuste și bluze.</p>
+  <footer class="lf-subsol">
+    <div class="lf-subsol-in">
+      <div>
+        <p class="lf-subsol-nume">Lucia Fashion</p>
+        <p>Atelier de creație vestimentară. Fiecare piesă pornește de la personalitatea ta, nu doar de la măsuri. Elena Tudoran o gândește și o coase o singură dată, pentru tine.</p>
       </div>
-      <div class="footer-col">
-        <h3 class="footer-heading">Navigare</h3>
+      <div>
+        <h2>Creații</h2>
         <ul>
-          <li><a href="../index.html">Acasă</a></li>
-          <li><a href="colectii.html">Colecții</a></li>
-          <li><a href="lenjerii.html">Lenjerii</a></li>
+          <li><a href="rochii-mireasa.html">Rochii de mireasă</a></li>
+          <li><a href="rochii-seara.html">Rochii de seară</a></li>
+          <li><a href="rochii-bal.html">Rochii de bal</a></li>
+          <li><a href="rochii-zi.html">Rochii de zi</a></li>
+          <li><a href="fuste-bluze-jachete.html">Fuste, bluze și jachete</a></li>
+          <li><a href="colectii.html">Toate modelele</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Atelier</h2>
+        <ul>
+          <li><a href="lenjerii.html">Lenjerii de pat</a></li>
           <li><a href="tablouri.html">Tablouri</a></li>
-          <li><a href="../poveste.html">Povestea</a></li>
+          <li><a href="../poveste.html">Povestea Elenei</a></li>
           <li><a href="despre.html">Despre noi</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h3 class="footer-heading">Contact</h3>
-        <ul>
-          <li><a href="mailto:contact@luciafashion.ro">contact@luciafashion.ro</a></li>
-          <li><a href="tel:+40728304151">0728 304 151</a></li>
-          <li><a href="https://www.facebook.com/luciafashiondesign/" target="_blank" rel="noopener">Facebook</a></li>
-          <li style="color:rgba(248,245,242,0.75); font-size:0.7rem; line-height:1.5;">Str. Plutașilor 18<br>Sector 1, București</li>
-        </ul>
+      <div class="lf-subsol-contact">
+        <h2 style="margin:0">Scrie-ne sau sună</h2>
+        <a class="lf-tel" href="tel:+40728304151">0728 304 151</a>
+        <a href="https://wa.me/40728304151" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:contact@luciafashion.ro">contact@luciafashion.ro</a>
+        <a href="https://maps.google.com/?q=Lucia+fashion,+Strada+Plutasilor+18,+Bucuresti" target="_blank" rel="noopener">Str. Plutașilor 18, sector 1, București</a>
+        <p>Luni–vineri, 9:00–21:00. În weekend, cu programare.</p>
+        <a href="https://www.facebook.com/luciafashiondesign/" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© <span id="year"></span> Lucia Fashion · Design vestimentar București</p>
-      <p>Creat cu ♥ pentru eleganță autentică</p>
+    <div class="lf-subsol-jos">
+      <p>© <span id="copyright-year">2026</span> Lucia Fashion Design. Creat cu ♥ pentru eleganță autentică.</p>
+      <p>Toate creațiile sunt reale. Unele imagini sunt prelucrate sau create cu AI.</p>
+      <a href="confidentialitate.html">Confidențialitate</a>
+      <button type="button" data-setari-cookie>Setări cookie-uri</button>
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=20261225"></script>
   <script>
     // ══════════════════════════════════════════
     // DATE TABLOURI
     // ══════════════════════════════════════════
-    const dimsMap = {"t01.webp": [1200, 900], "t02.webp": [1200, 900], "t03.webp": [1200, 900], "t04.webp": [1200, 900], "t05.webp": [1200, 900], "t06.webp": [1200, 898], "t07.webp": [1200, 900], "t08.webp": [1200, 900], "t09.webp": [1200, 900], "t10.webp": [1200, 900], "t11.webp": [900, 1200], "t12.webp": [1200, 900], "t13.webp": [900, 1200], "t14.webp": [1002, 1200], "t15.webp": [900, 1200], "t17.webp": [900, 1200], "t18.webp": [900, 1200]};
+    // Pozele sunt îndreptate pe marginea pânzei: tNN-drept.webp (mare) și thumbs/tNN-drept_640.webp (în listă)
+    const dimsMap = {"t01.webp": [1400, 1049], "t02.webp": [1400, 980], "t04.webp": [1400, 1389], "t05.webp": [1400, 998], "t06.webp": [1400, 1110], "t07.webp": [1400, 1052], "t08.webp": [1400, 1007], "t09.webp": [1400, 1004], "t10.webp": [1400, 1009], "t11.webp": [1121, 1400], "t12.webp": [1400, 1003], "t13.webp": [1120, 1400], "t14.webp": [1263, 1400], "t15.webp": [1400, 1376], "t17.webp": [1126, 1400], "t18.webp": [1395, 1400]};
+    const pozaMare = f => '../assets/tablouri/' + f.replace('.webp', '-drept.webp');
+    const pozaMica = f => '../assets/tablouri/thumbs/' + f.replace('.webp', '-drept_640.webp');
     const tablouri = [
       {
         file: 't01.webp',
@@ -742,7 +502,7 @@
         catLabel: 'Iarnă',
         name: 'Coliba din Pădure',
         technique: 'Ulei pe pânză',
-        desc: 'O colibă roșie cu acoperiș acoperit de zăpadă se ascunde printre brazi înalți și birching-uri. Roșul cald al lemnului față de albul imaculat al zăpezii și albastrul pădurii creează un contrast plin de căldură și intimitate.'
+        desc: 'O colibă roșie cu acoperiș acoperit de zăpadă se ascunde printre brazi înalți și mesteceni. Roșul cald al lemnului față de albul imaculat al zăpezii și albastrul pădurii creează un contrast plin de căldură și intimitate.'
       },
       {
         file: 't10.webp',
@@ -818,13 +578,14 @@
       card.dataset.cat = t.cat;
       card.dataset.idx = i;
       card.innerHTML = `
-        <img src="../assets/tablouri/${t.file}" alt="${t.name} — tablou Elena Tudoran" width="${dimsMap[t.file]?dimsMap[t.file][0]:''}" height="${dimsMap[t.file]?dimsMap[t.file][1]:''}" loading="lazy" />
+        <img src="${pozaMica(t.file)}" srcset="${pozaMica(t.file)} 640w, ${pozaMare(t.file)} ${dimsMap[t.file][0]}w" sizes="(max-width: 420px) 92vw, (max-width: 700px) 46vw, (max-width: 1100px) 31vw, 330px" alt="${t.name} — tablou Elena Tudoran" width="${dimsMap[t.file][0]}" height="${dimsMap[t.file][1]}" loading="lazy" />
         <div class="tablou-overlay">
           <div class="tablou-overlay-cat">${t.catLabel}</div>
           <div class="tablou-overlay-title">${t.name}</div>
         </div>
       `;
       card.addEventListener('click', () => openLightbox(i));
+      window.luciaTasta(card, 'Tabloul „' + t.name + '”');
       grid.appendChild(card);
     });
 
@@ -843,113 +604,89 @@
       });
     });
 
-    // ── LIGHTBOX ──
-    const lb       = document.getElementById('lightbox');
-    const lbImgA   = document.getElementById('lbImgA');
-    const lbImgB   = document.getElementById('lbImgB');
-    const lbCat    = document.getElementById('lbCat');
-    const lbName   = document.getElementById('lbName');
-    const lbTech   = document.getElementById('lbTechnique');
-    const lbDesc   = document.getElementById('lbDesc');
-    const lbCounter= document.getElementById('lbCounter');
-    const lbClose  = document.getElementById('lbClose');
-    const lbOrder  = document.getElementById('lbOrder');
-    const lbPrev   = document.getElementById('lbPrev');
-    const lbNext   = document.getElementById('lbNext');
+    // ── FEREASTRA CU DETALII ── la fel ca la rochii
+    const WHATSAPP = '40728304151';
+    const id = x => document.getElementById(x);
+    const lb = id('lightbox');
+    let activ = id('lbImgA'), curent = null;
 
-    let currentIdx = 0;
-    let activeImg  = 'a';
+    const cod = t => t.file.replace('.webp', '');
+    const cardul = t => grid.children[tablouri.indexOf(t)];
+    const vizibile = () => tablouri.filter(t => !cardul(t).classList.contains('hidden'));
+    const adresa = t => location.pathname + '?tablou=' + cod(t);
+    const arataVecini = window.luciaVecini(lb.querySelector('.lb-info'), ['Tabloul dinainte', 'Tabloul următor'], altTablou);
 
-    function getVisible() {
-      return tablouri.filter((_, i) => {
-        const card = grid.children[i];
-        return card && !card.classList.contains('hidden');
-      });
-    }
-
-    function fillInfo(t) {
-      lbCat.textContent  = t.catLabel;
-      lbName.textContent = `„${t.name}"`;
-      lbTech.textContent = t.technique;
-      lbDesc.textContent = t.desc;
-      window.__currentTablou = t.name;
-      if (lbOrder) {
-        lbOrder.href = 'contact.html?subiect=Tablou&tablou=' + encodeURIComponent(t.name);
+    function umple(t, trecere) {
+      curent = t;
+      const nou = trecere ? (activ === id('lbImgA') ? id('lbImgB') : id('lbImgA')) : activ;
+      nou.src = pozaMare(t.file);
+      nou.alt = 'Tabloul „' + t.name + '”, pictat de Elena Tudoran';
+      if (nou !== activ) {
+        activ.classList.replace('lb-active', 'lb-inactive');
+        nou.classList.replace('lb-inactive', 'lb-active');
+        activ = nou;
       }
+      id('lbTehnica').textContent = t.technique;
+      id('lbCat').textContent = t.catLabel;
+      id('lbName').textContent = '„' + t.name + '”';
+      id('lbDesc').textContent = t.desc;
+      id('lbWa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Bună ziua! Îmi place tabloul „' + t.name + '” (' + cod(t) + '). Mai este disponibil?\n'
+        + 'https://luciafashion.ro/model/' + cod(t)); // pagina aceasta dă poza tabloului în WhatsApp
+      id('lbForm').href = 'contact.html?subiect=Tablou&tablou=' + encodeURIComponent(t.name) + '#contactForm';
+      lb.setAttribute('aria-label', 'Tabloul ' + t.name);
+
+      const l = vizibile(), i = l.indexOf(t);
+      const date = v => v ? { nume: v.name, poza: pozaMica(v.file), tinta: v } : null;
+      arataVecini(date(l[i - 1]), date(l[i + 1]));
+      if (l[i + 1]) new Image().src = pozaMare(l[i + 1].file);
     }
 
-    function setImage(src, alt, animate) {
-      if (!animate) {
-        lbImgA.src = src; lbImgA.alt = alt;
-        lbImgA.className = 'lb-active';
-        lbImgB.className = 'lb-inactive';
-        activeImg = 'a';
-        return;
-      }
-      if (activeImg === 'a') {
-        lbImgB.src = src; lbImgB.alt = alt;
-        lbImgA.className = 'lb-inactive';
-        lbImgB.className = 'lb-active';
-        activeImg = 'b';
-      } else {
-        lbImgA.src = src; lbImgA.alt = alt;
-        lbImgB.className = 'lb-inactive';
-        lbImgA.className = 'lb-active';
-        activeImg = 'a';
-      }
-    }
-
-    function showIdx(idx, animate) {
-      const visible = getVisible();
-      if (!visible.length) return;
-      currentIdx = (idx + visible.length) % visible.length;
-      const t = visible[currentIdx];
-      setImage(`../assets/tablouri/${t.file}`, t.name, animate);
-      fillInfo(t);
-      lbCounter.textContent = `${currentIdx + 1} / ${visible.length}`;
-    }
-
-    function openLightbox(tablouIdx) {
-      const visible = getVisible();
-      const visIdx = visible.findIndex(t => t === tablouri[tablouIdx]);
+    function openLightbox(i) {
+      const t = tablouri[i];
+      umple(t, false);
       lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      showIdx(visIdx >= 0 ? visIdx : 0, false);
+      window.luciaFereastra.deschide(lb, () => lb.classList.remove('open', 'zoomed'), adresa(t), cardul(t));
     }
+    function altTablou(t) {
+      lb.classList.remove('zoomed');
+      umple(t, true);
+      cardul(t).scrollIntoView({ block: 'center', behavior: 'instant' });
+      window.luciaFereastra.schimba(cardul(t), adresa(t));
+    }
+    const pas = n => { const l = vizibile(), t = l[l.indexOf(curent) + n]; if (t) altTablou(t); };
+    const inchide = () => window.luciaFereastra.inchide();
 
-    lbClose.addEventListener('click', () => { lb.classList.remove('open', 'zoomed'); document.body.style.overflow = ''; });
-    lb.addEventListener('click', e => { if (e.target === lb) { lb.classList.remove('open', 'zoomed'); document.body.style.overflow = ''; } });
-    lbPrev.addEventListener('click', () => showIdx(currentIdx - 1, true));
-    lbNext.addEventListener('click', () => showIdx(currentIdx + 1, true));
-
-    // Zoom fullscreen: click pe tablou îl mărește, click din nou îl readuce
-    document.getElementById('lbImgWrap').addEventListener('click', () => {
-      lb.classList.toggle('zoomed');
-    });
-
+    id('lbClose').addEventListener('click', inchide);
+    lb.addEventListener('click', e => { if (e.target === lb) inchide(); });
+    // click pe tablou îl mărește pe tot ecranul, click din nou îl readuce
+    id('lbImgWrap').addEventListener('click', () => lb.classList.toggle('zoomed'));
     document.addEventListener('keydown', e => {
       if (!lb.classList.contains('open')) return;
-      if (e.key === 'ArrowLeft')  showIdx(currentIdx - 1, true);
-      if (e.key === 'ArrowRight') showIdx(currentIdx + 1, true);
+      if (e.key === 'ArrowLeft') pas(-1);
+      if (e.key === 'ArrowRight') pas(1);
       if (e.key === 'Escape') {
-        // Primul Esc iese din zoom, al doilea închide lightbox-ul
         if (lb.classList.contains('zoomed')) lb.classList.remove('zoomed');
-        else { lb.classList.remove('open'); document.body.style.overflow = ''; }
+        else inchide();
       }
     });
-
-    let touchX = null;
+    let touchX = 0;
     lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend',   e => {
-      if (touchX === null) return;
-      const diff = touchX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 50) showIdx(diff > 0 ? currentIdx + 1 : currentIdx - 1, true);
-      touchX = null;
+    lb.addEventListener('touchend', e => {
+      const d = touchX - e.changedTouches[0].clientX;
+      if (Math.abs(d) > 50) pas(d > 0 ? 1 : -1);
     }, { passive: true });
 
-    // Copyright
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    // ── LINK DIRECT: tablouri.html?tablou=t17 deschide tabloul ──
+    const dinAdresa = () => tablouri.findIndex(t => cod(t) === new URLSearchParams(location.search).get('tablou'));
+    if (dinAdresa() > -1) {
+      const i = dinAdresa();
+      if (!(history.state && history.state.lf)) history.replaceState(null, '', location.pathname);
+      cardul(tablouri[i]).scrollIntoView({ block: 'center', behavior: 'instant' });
+      setTimeout(() => openLightbox(i), 350);
+    }
+    window.addEventListener('popstate', () => {
+      if (!lb.classList.contains('open') && history.state && history.state.lf && dinAdresa() > -1) openLightbox(dinAdresa());
+    });
   </script>
 
 </body>
