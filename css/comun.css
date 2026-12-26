@@ -287,6 +287,26 @@
   .page-hero > * { position: relative; }
 }
 
+/* ── Cât se descarcă o poză mare: un cerc auriu, doar dacă durează ── */
+.se-incarca::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 2px solid rgba(201,168,108,0.25);
+  border-top-color: #C9A86C;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: lfRoata 0.9s linear infinite, lfApare 0.2s 0.35s forwards;
+}
+@keyframes lfRoata { to { transform: rotate(360deg); } }
+@keyframes lfApare { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .se-incarca::after { animation: lfApare 0.01s 0.35s forwards; } }
+
 /* ── Unde ai rămas: cadru auriu, o clipă, după ce închizi o fereastră cu poze ── */
 .aici { animation: lfAici 1.7s ease-out; }
 @keyframes lfAici {

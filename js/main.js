@@ -576,6 +576,98 @@
     });
   };
 
+  /* Poza din fereastră. Browserul ține pe ecran poza veche până sosește cea nouă, așa că pe telefon
+     numele era deja al altei rochii, iar poza, tot a celei dinainte. Aici poza veche dispare imediat,
+     apare varianta mică din catalog (de obicei deja descărcată), apoi cea mare, când e gata.
+     luciaPoza(img, { mare, mica, latime, loc, gata })   latime = lățimea reală a pozei mari
+     luciaPoza.opreste(img)      → renunță la ce se descarcă pentru img
+     luciaPoza.apoi([adrese])    → le pregătește pe rând, până la următoarea schimbare */
+  window.luciaPoza = (function () {
+    var rand = null;
+
+    function lasa(p) {
+      if (!p) return;
+      p.onload = p.onerror = null;
+      if (!p.complete) p.src = '';
+    }
+    function opreste(img) {
+      var c = img.luciaCerere;
+      img.luciaCerere = null;
+      if (c) { lasa(c.mare); lasa(c.mica); }
+    }
+    function oprestePregatirea() {
+      if (rand) lasa(rand.p);
+      rand = null;
+    }
+
+    function poza(img, o) {
+      var rama = img.parentElement, c = { mare: new Image() };
+      c.mare.fetchPriority = 'high';
+      c.mare.src = o.mare; // întâi cererea nouă: dacă poza era deja pe drum, nu o ia de la capăt
+      opreste(img);
+      oprestePregatirea();
+      img.luciaCerere = c;
+
+      function arata(adresa, lat, inalt) {
+        img.style.width = lat ? lat + 'px' : '';
+        img.style.height = inalt ? inalt + 'px' : '';
+        img.src = adresa;
+        img.style.visibility = '';
+        rama.classList.remove('se-incarca');
+      }
+      function gata() {
+        if (img.luciaCerere !== c) return;
+        lasa(c.mica);
+        img.luciaCerere = null;
+        arata(o.mare);
+        if (o.gata) o.gata();
+      }
+      if (c.mare.complete && c.mare.naturalWidth) { gata(); return; }
+
+      img.style.visibility = 'hidden';
+      img.removeAttribute('src');
+      rama.classList.add('se-incarca');
+
+      if (o.mica) {
+        c.mica = new Image();
+        var mica = function () {
+          if (img.luciaCerere !== c || !c.mica.naturalWidth) return;
+          // la aceeași mărime la care va fi și poza mare, ca să nu sară
+          var w = c.mica.naturalWidth, h = c.mica.naturalHeight, loc = o.loc || [rama.clientWidth, rama.clientHeight];
+          var f = Math.min(Math.max(o.latime || w, w) / w, loc[0] / w, loc[1] / h);
+          arata(o.mica, Math.round(w * f), Math.round(h * f));
+        };
+        c.mica.onload = mica;
+        c.mica.src = o.mica;
+        if (c.mica.complete) mica();
+      }
+      c.mare.onload = function () {
+        if (c.mare.decode) c.mare.decode().then(gata, gata); else gata();
+      };
+      c.mare.onerror = function () { if (img.luciaCerere === c) rama.classList.remove('se-incarca'); };
+    }
+
+    poza.opreste = opreste;
+    poza.apoi = function (adrese) {
+      oprestePregatirea();
+      if (navigator.connection && navigator.connection.saveData) return;
+      var r = rand = {}, lista = adrese.filter(Boolean);
+      (function urmatoarea() {
+        if (r !== rand || !lista.length) return;
+        r.p = new Image();
+        r.p.fetchPriority = 'low';
+        r.p.onload = r.p.onerror = urmatoarea;
+        r.p.src = lista.shift();
+      })();
+    };
+    // din poza unui card: adresa variantei mici și lățimea celei mari
+    poza.dinCard = function (img) {
+      var w = /(\d+)w\s*$/.exec(img.getAttribute('srcset') || '');
+      return { mica: (img.complete && img.currentSrc) || img.src, latime: w ? +w[1] : 0 };
+    };
+    return poza;
+  })();
+
   // luciaVecini(caseta, ['Modelul dinainte', 'Modelul următor'], mergi) → arata(dinainte, urmator)
   // fiecare vecin: { nume, poza, incadrare, tinta }; mergi(tinta) îl deschide în aceeași fereastră
   window.luciaVecini = function (caseta, etichete, mergi) {
@@ -602,7 +694,11 @@
         if (!v) return;
         x.querySelector('.lb-alt-nume').textContent = '„' + v.nume + '”';
         x.setAttribute('aria-label', etichete[i] + ': ' + v.nume);
-        img.src = v.poza;
+        if (img.getAttribute('src') !== v.poza) {
+          img.style.visibility = 'hidden'; // la fel: nu poza vecinului de dinainte
+          img.onload = function () { img.style.visibility = ''; };
+          img.src = v.poza;
+        }
         img.style.objectPosition = v.incadrare || '50% 50%';
       });
     };

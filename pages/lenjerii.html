@@ -49,8 +49,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="../css/style.css?v=20261225" />
-  <link rel="stylesheet" href="../css/comun.css?v=20261225" />
+  <link rel="stylesheet" href="../css/style.css?v=20261226" />
+  <link rel="stylesheet" href="../css/comun.css?v=20261226" />
   <style>
     /* ══════════════════════════════════════════════
        LENJERII PAGE — Styles suplimentare față de style.css
@@ -504,7 +504,7 @@
     ]
   }
   </script>
-  <script src="../js/acord.js?v=20261225" data-pagini="" defer></script>
+  <script src="../js/acord.js?v=20261226" data-pagini="" defer></script>
 </head>
 <body>
 
@@ -810,7 +810,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261225"></script>
+  <script src="../js/main.js?v=20261226"></script>
   <script>
     const images = [
       '../assets/l20.webp', '../assets/l29.webp', '../assets/l28.webp', '../assets/l27.webp',
@@ -826,14 +826,26 @@
 
     const lbEl = document.getElementById('lightbox');
     const modele = document.querySelectorAll('.gallery-item');
+    function arata() {
+      const img = document.getElementById('lightboxImg'), card = modele[current].querySelector('img');
+      const c = window.luciaPoza.dinCard(card);
+      img.alt = card.alt;
+      document.getElementById('lightboxCounter').textContent = (current + 1) + ' / ' + images.length;
+      window.luciaPoza(img, {
+        mare: images[current],
+        mica: c.mica,
+        latime: c.latime,
+        loc: [innerWidth * 0.88, innerHeight * 0.88],
+        gata: function () {
+          const mica = function (n) { return modele[(current + n + images.length) % images.length].querySelector('img').src; };
+          window.luciaPoza.apoi([mica(1), mica(-1), mica(2), images[(current + 1) % images.length]]);
+        }
+      });
+    }
     function openLightbox(i) {
       current = i;
-      const img = document.getElementById('lightboxImg');
-      img.src = images[current];
-      img.alt = modele[i].querySelector('img').alt;
-      img.style.opacity = '1';
-      document.getElementById('lightboxCounter').textContent = (current + 1) + ' / ' + images.length;
       lbEl.classList.add('active');
+      arata();
       window.luciaFereastra.deschide(lbEl, function () { lbEl.classList.remove('active'); }, null, modele[i]);
     }
     const inchide = function () { window.luciaFereastra.inchide(); };
@@ -851,19 +863,7 @@
     });
     function navigate(dir) {
       current = (current + dir + images.length) % images.length;
-      const img = document.getElementById('lightboxImg');
-      const next = new Image();
-      const src = images[current];
-      img.style.opacity = '0';
-      next.onload = function () {
-        img.src = src;
-        img.alt = modele[current].querySelector('img').alt;
-        img.style.opacity = '1';
-      };
-      next.src = src;
-      document.getElementById('lightboxCounter').textContent = (current + 1) + ' / ' + images.length;
-      const pre = new Image();
-      pre.src = images[(current + 1) % images.length];
+      arata();
       // pe telefon, modelele de după al optulea sunt ascunse până la „Arată toate”
       if (modele[current].offsetParent === null) document.getElementById('galleryGrid').classList.add('toate');
       window.luciaFereastra.schimba(modele[current]);

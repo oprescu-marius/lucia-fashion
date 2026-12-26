@@ -59,25 +59,24 @@
     });
   }
 
-  function preincarca(i) { const pre = new Image(); pre.src = BASE + currentPhotos[i % currentPhotos.length]; }
+  const luciaPoza = window.luciaPoza;
 
+  // altă fotografie a aceleiași rochii: cea de acum rămâne, estompată, până e gata următoarea
   function goTo(index) {
     if (currentPhotos.length <= 1) return;
     currentIndex = (index + currentPhotos.length) % currentPhotos.length;
     const nextImg = activeImg === lbImgA ? lbImgB : lbImgA;
-    nextImg.src = BASE + currentPhotos[currentIndex];
     nextImg.alt = lbName.textContent + ', fotografia ' + (currentIndex + 1);
-    nextImg.classList.remove('lb-active');
-    nextImg.classList.add('lb-inactive');
-    requestAnimationFrame(() => {
-      nextImg.classList.remove('lb-inactive');
-      nextImg.classList.add('lb-active');
-      activeImg.classList.remove('lb-active');
-      activeImg.classList.add('lb-inactive');
-      activeImg = nextImg;
-    });
-    preincarca(currentIndex + 1);
     updateNav();
+    luciaPoza(nextImg, {
+      mare: BASE + currentPhotos[currentIndex],
+      gata: () => {
+        nextImg.classList.replace('lb-inactive', 'lb-active');
+        activeImg.classList.replace('lb-active', 'lb-inactive');
+        activeImg = nextImg;
+        luciaPoza.apoi([BASE + currentPhotos[(currentIndex + 1) % currentPhotos.length]]);
+      }
+    });
   }
 
   function umple(card) {
@@ -88,17 +87,8 @@
     lbDesc.textContent = card.dataset.desc;
     setContact(card);
 
-    // Prima poză direct, fără tranziție
-    lbImgA.src = BASE + currentPhotos[0];
-    lbImgA.alt = card.dataset.name;
-    lbImgA.classList.add('lb-active');
-    lbImgA.classList.remove('lb-inactive');
-    lbImgB.removeAttribute('src');
-    lbImgB.alt = '';
-    lbImgB.classList.add('lb-inactive');
-    lbImgB.classList.remove('lb-active');
-    activeImg = lbImgA;
-
+    // miniaturile rochiei dinainte nu se mai descarcă
+    lbThumbs.querySelectorAll('img').forEach(i => i.removeAttribute('src'));
     lbThumbs.textContent = '';
     if (currentPhotos.length > 1) currentPhotos.forEach((p, i) => {
       const b = document.createElement('button');
@@ -106,7 +96,6 @@
       b.type = 'button';
       b.className = 'lb-thumb';
       b.setAttribute('aria-label', 'Fotografia ' + (i + 1));
-      img.src = BASE + p;
       img.alt = '';
       b.appendChild(img);
       b.addEventListener('click', () => goTo(i));
@@ -115,16 +104,44 @@
 
     lbAi.hidden = !currentPhotos.some(eAi); // loc rezervat doar când piesa are și poze cu AI
     updateNav();
-    if (currentPhotos.length > 1) preincarca(1);
     lb.setAttribute('aria-label', card.dataset.name);
-    vecini(card);
+    const urmatoarele = vecini(card);
+
+    // poza cealaltă, dacă era pe drum, nu mai contează
+    const alta = activeImg === lbImgA ? lbImgB : lbImgA;
+    luciaPoza.opreste(alta);
+    alta.removeAttribute('src');
+    alta.alt = '';
+    activeImg.alt = card.dataset.name;
+    const c = luciaPoza.dinCard(card.querySelector('.product-img img'));
+    const aMea = currentPhotos;
+    const prima = lbThumbs.querySelector('img');
+    if (prima) prima.src = c.mica; // e deja descărcată
+    luciaPoza(activeImg, {
+      mare: BASE + aMea[0],
+      mica: c.mica,
+      latime: c.latime,
+      // restul pozelor vin abia după cea la care te uiți
+      gata: () => {
+        const seVad = lbThumbs.offsetParent !== null;
+        if (seVad) lbThumbs.querySelectorAll('img').forEach((img, i) => { if (i) { img.fetchPriority = 'low'; img.src = BASE + aMea[i]; } });
+        luciaPoza.apoi([!seVad && aMea[1] && BASE + aMea[1]].concat(urmatoarele));
+      }
+    });
   }
   const adresa = card => location.pathname + '?produs=' + codul(card);
 
+  let ultimul = null; // modelul la care ai ajuns din fereastră
+
   function openLightbox(card) {
-    umple(card);
     lb.classList.add('open');
-    window.luciaFereastra.deschide(lb, () => lb.classList.remove('open', 'zoomed'), adresa(card), card.querySelector('.product-name button'));
+    umple(card);
+    window.luciaFereastra.deschide(lb, () => {
+      lb.classList.remove('open', 'zoomed');
+      // catalogul ajunge și el la ultimul model văzut, ca să continui de acolo
+      if (ultimul && window.luciaRevealCard) window.luciaRevealCard(ultimul);
+      ultimul = null;
+    }, adresa(card), card.querySelector('.product-name button'));
   }
 
   // ── ALT MODEL ── butoanele de lângă nume, în ordinea și în filtrul din catalog
@@ -138,13 +155,15 @@
       return { nume: c.dataset.name, poza: img.currentSrc || img.src, incadrare: img.style.objectPosition || '50% 0', tinta: c };
     };
     arataVecini(date(i > 0 ? lista[i - 1] : null), date(i > -1 ? lista[i + 1] : null));
+    // de pregătit pentru pasul următor: poza mică a celui de peste unul, apoi poza mare a următorului
+    if (i < 0) return [];
+    const peste = date(lista[i + 2]);
+    return [peste && peste.poza, lista[i + 1] && BASE + poze(lista[i + 1])[0]];
   }
   function altModel(card) {
     lb.classList.remove('zoomed');
     umple(card);
-    // catalogul din spate ajunge și el la modelul acesta, ca la închidere să continui de aici
-    if (window.luciaRevealCard) window.luciaRevealCard(card);
-    card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    ultimul = card;
     window.luciaFereastra.schimba(card.querySelector('.product-name button'), adresa(card));
   }
   const closeLb = () => window.luciaFereastra.inchide();

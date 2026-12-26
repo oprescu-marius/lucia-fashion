@@ -38,9 +38,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=20261225" />
-  <link rel="stylesheet" href="../css/comun.css?v=20261225" />
-  <link rel="stylesheet" href="../css/fereastra.css?v=20261225" />
+  <link rel="stylesheet" href="../css/style.css?v=20261226" />
+  <link rel="stylesheet" href="../css/comun.css?v=20261226" />
+  <link rel="stylesheet" href="../css/fereastra.css?v=20261226" />
 
   <style>
     /* ── BODY: fundal întunecat ca o galerie ── */
@@ -285,7 +285,7 @@
     ]
   }
   </script>
-  <script src="../js/acord.js?v=20261225" data-pagini="" defer></script>
+  <script src="../js/acord.js?v=20261226" data-pagini="" defer></script>
 </head>
 <body>
 
@@ -366,7 +366,6 @@
       <div class="lb-gallery">
         <div class="lb-img-wrap" id="lbImgWrap">
           <img alt="" class="lb-main-img lb-active" id="lbImgA">
-          <img alt="" class="lb-main-img lb-inactive" id="lbImgB">
         </div>
         <div class="lb-counter" id="lbTehnica"></div>
       </div>
@@ -431,7 +430,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261225"></script>
+  <script src="../js/main.js?v=20261226"></script>
   <script>
     // ══════════════════════════════════════════
     // DATE TABLOURI
@@ -609,7 +608,7 @@
     const WHATSAPP = '40728304151';
     const id = x => document.getElementById(x);
     const lb = id('lightbox');
-    let activ = id('lbImgA'), curent = null;
+    let curent = null;
 
     const cod = t => t.file.replace('.webp', '');
     const cardul = t => grid.children[tablouri.indexOf(t)];
@@ -617,22 +616,8 @@
     const adresa = t => location.pathname + '?tablou=' + cod(t);
     const arataVecini = window.luciaVecini(lb.querySelector('.lb-info'), ['Tabloul dinainte', 'Tabloul următor'], altTablou);
 
-    function umple(t, trecere) {
+    function umple(t) {
       curent = t;
-      const nou = trecere ? (activ === id('lbImgA') ? id('lbImgB') : id('lbImgA')) : activ;
-      // pe telefon apare întâi poza din listă, deja descărcată, apoi cea mare
-      if (innerWidth <= 700) {
-        const mare = new Image();
-        mare.onload = () => { if (curent === t && activ === nou) nou.src = mare.src; };
-        nou.src = pozaMica(t.file, 720);
-        mare.src = pozaMare(t.file);
-      } else nou.src = pozaMare(t.file);
-      nou.alt = 'Tabloul „' + t.name + '”, pictat de Elena Tudoran';
-      if (nou !== activ) {
-        activ.classList.replace('lb-active', 'lb-inactive');
-        nou.classList.replace('lb-inactive', 'lb-active');
-        activ = nou;
-      }
       id('lbTehnica').textContent = t.technique;
       id('lbCat').textContent = t.catLabel;
       id('lbName').textContent = '„' + t.name + '”';
@@ -645,19 +630,26 @@
       const l = vizibile(), i = l.indexOf(t);
       const date = v => v ? { nume: v.name, poza: pozaMica(v.file), tinta: v } : null;
       arataVecini(date(l[i - 1]), date(l[i + 1]));
-      if (l[i + 1]) new Image().src = pozaMare(l[i + 1].file);
+
+      const img = id('lbImgA'), c = window.luciaPoza.dinCard(cardul(t).querySelector('img'));
+      img.alt = 'Tabloul „' + t.name + '”, pictat de Elena Tudoran';
+      window.luciaPoza(img, {
+        mare: pozaMare(t.file),
+        mica: c.mica,
+        latime: dimsMap[t.file][0],
+        gata: () => window.luciaPoza.apoi([l[i + 2] && pozaMica(l[i + 2].file), l[i + 1] && pozaMare(l[i + 1].file)])
+      });
     }
 
     function openLightbox(i) {
       const t = tablouri[i];
-      umple(t, false);
       lb.classList.add('open');
+      umple(t);
       window.luciaFereastra.deschide(lb, () => lb.classList.remove('open', 'zoomed'), adresa(t), cardul(t));
     }
     function altTablou(t) {
       lb.classList.remove('zoomed');
-      umple(t, true);
-      cardul(t).scrollIntoView({ block: 'center', behavior: 'instant' });
+      umple(t);
       window.luciaFereastra.schimba(cardul(t), adresa(t));
     }
     const pas = n => { const l = vizibile(), t = l[l.indexOf(curent) + n]; if (t) altTablou(t); };

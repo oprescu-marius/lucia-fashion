@@ -53,6 +53,8 @@
 }
 .lb-img-wrap img.lb-active { opacity: 1; }
 .lb-img-wrap img.lb-inactive { opacity: 0; }
+/* fotografia de acum se estompează cât se descarcă următoarea a aceleiași rochii */
+.lb-img-wrap.se-incarca img.lb-active { opacity: 0.35; transition-delay: 0.2s; }
 /* Săgeți navigare */
 .lb-nav-btn {
   position: absolute;
