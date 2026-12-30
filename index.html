@@ -159,6 +159,8 @@
     .hero-tv figure { display: flex; flex-direction: column; }
     .hero-tv figure img { display: block; width: 100%; height: clamp(440px, 74vh, 680px); object-fit: cover; object-position: 50% 30%; }
     .hero-tv figcaption { padding: 1rem 0 1.4rem; font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.25; }
+    .hero-tv figcaption a { white-space: nowrap; padding: 0.6rem 0; color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .hero-tv figcaption a:hover { color: var(--gold-light); }
 
     /* ── Bandă „Creații recente" — marquee ── */
     .recent-strip {
@@ -320,6 +322,8 @@
     .about-preview {
       background: var(--cream);
     }
+    /* poza se vede și pe telefon; css/style.css o ascundea sub 1100px */
+    .about-preview .about-visual { display: block; }
 
     /* Titluri și buton pe fond crem — mov închis, altfel sunt crem pe crem (invizibile) */
     .collections-preview .section-eyebrow, .about-preview .section-eyebrow { color: var(--violet); }
@@ -457,7 +461,7 @@
           <em>dăruită</em><br>
           generațiilor viitoare
         </h1>
-        <p>Elena Tudoran face rochii unicat, la comandă, pe măsura ta, într-un atelier din București. De Ziua Copilului i-a învățat pe cei mici să coasă, iar Antena 1 a venit să filmeze.</p>
+        <p>Elena Tudoran face rochii unicat, la comandă, pe măsura ta, într-un atelier din București. De Ziua Națională a ținut un atelier de croitorie la Muzeul Dulciurilor, iar Antena 1 a venit să filmeze.</p>
         <div class="hero-tv-actiuni">
           <a href="https://wa.me/40728304151" target="_blank" rel="noopener" class="btn btn-primary"><span>Scrie pe WhatsApp</span></a>
           <a href="pages/colectii.html" class="legatura">Vezi cele <span data-total-modele>137</span> de modele</a>
@@ -468,7 +472,7 @@
           <source media="(max-width: 600px)" srcset="assets/thumbs/hero_tv_640.webp">
           <img src="assets/hero_tv.webp" width="853" height="1070" alt="Elena Tudoran la mașina de cusut, alături de o reporteră cu microfonul Antena 1. În spate, jucării cusute de ea." fetchpriority="high" decoding="async">
         </picture>
-        <figcaption>Elena Tudoran în atelier, filmată de Antena 1</figcaption>
+        <figcaption>Elena Tudoran la Muzeul Dulciurilor, filmată de Antena 1. <a href="https://www.tiktok.com/@lacastroane.com/video/7443466658544487702" target="_blank" rel="noopener" aria-label="Vezi reportajul Antena 1 pe TikTok, se deschide în altă filă">Vezi reportajul</a></figcaption>
       </figure>
     </div>
   </section>
@@ -627,7 +631,7 @@
   ══════════════════════════════ -->
   <section class="about-preview">
     <div class="about-visual reveal" style="position:relative; overflow:hidden;">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1029'/%3E" width="1000" height="1029" data-src="assets/atelier_masina.webp" data-srcset="assets/thumbs/atelier_masina_560.webp 560w, assets/atelier_masina.webp 1000w" sizes="(max-width: 1100px) 92vw, 46vw" alt="Material roșu cu flori albe sub acul mașinii de cusut din atelier" data-lazy style="width:100%; height:100%; min-height:420px; max-height:720px; object-fit:cover; display:block;">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1029'/%3E" width="1000" height="1029" data-src="assets/thumbs/elena_iepurasi_720.webp" data-srcset="assets/thumbs/elena_iepurasi_720.webp 720w, assets/elena_iepurasi.webp 1000w" sizes="(max-width: 600px) and (min-resolution: 2.1dppx) 49vw, (max-width: 1100px) 92vw, 46vw" alt="Elena Tudoran coase la mașină, cu iepurașii din material textil făcuți de ea în spate" data-lazy style="width:100%; height:100%; min-height:420px; max-height:720px; object-fit:cover; object-position:60% 70%; display:block;">
     </div>
 
     <div class="about-text reveal reveal-delay-1">
@@ -642,7 +646,7 @@
       <p style="font-family:'Montserrat',sans-serif; font-size:1rem; font-weight:400; color:#3D1A5C; line-height:1.7; margin-bottom:1.2rem; letter-spacing:0.02em;">
         Lucia Fashion s-a născut dintr-o dragoste profundă pentru textile și pentru
         frumusețea feminină. Este mai mult decât un atelier — este un spațiu unde
-        țesătura devine artă și fiecare cusătură poartă o poveste. Cu peste 15 ani
+        țesătura devine artă și fiecare cusătură poartă o poveste. Cu aproape 30 de ani
         de experiență în design vestimentar, creăm piese unicat care celebrează
         feminitatea autentică.
       </p>
@@ -655,8 +659,8 @@
       </p>
 
       <p style="font-family:'Montserrat',sans-serif; font-size:1rem; font-weight:400; color:#3D1A5C; line-height:1.7; margin-bottom:1.8rem; letter-spacing:0.02em;">
-        Iar pasiunea D-nei Elena depășește atelierul. De Ziua Copilului, a deschis
-        ușile pentru cei mici — inițiindu-i cu blândețe și bucurie în tainele
+        Iar pasiunea D-nei Elena depășește atelierul. De Ziua Națională, la Muzeul
+        Dulciurilor, i-a inițiat pe cei mici, cu blândețe și bucurie, în tainele
         acului și aței. Un moment surprins de televiziune, pentru că arta autentică
         merită să treacă din generație în generație.
       </p>
